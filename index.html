@@ -155,6 +155,8 @@
   .toggle-day:active{filter:brightness(.96)}
   .td-close{background:#EDEEF1;color:#4B5059}
   .td-open{background:var(--green-soft);color:var(--green-ink)}
+  .clear-day{width:100%;height:40px;border-radius:12px;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;background:transparent;color:#7C818A;border:1.5px dashed #DDD9D2;letter-spacing:-.02em;transition:background .15s}
+  .clear-day:active{background:#F1EEEA}
 
   .slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 12px}
   .slot-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:80px;padding:11px 11px 10px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .15s,background .15s,transform .08s}
@@ -649,6 +651,10 @@
       'resolution=merge-duplicates,return=minimal');
   }
 
+  async function remoteDeleteAvail(date){
+    await sb('DELETE', '/rest/v1/hana_availability?date=eq.' + encodeURIComponent(date));
+  }
+
   async function remoteInsertAppt(draft){
     const rows = await sb('POST', '/rest/v1/hana_appointments',
       [ { date: draft.date, slot_id: draft.slotId, place: draft.place, memo: draft.memo, status: 'pending', done: false } ],
@@ -918,10 +924,14 @@
     if(isOpen){
       hint = '카드를 누르면 그 시간대를 <b>열림</b> ↔ <b>닫힘</b>으로 바꿔요. 신청이 들어오면 <b>승인 대기</b>로 표시돼요.';
     } else if(isRest){
-      hint = '쉬는 날이에요. <b>이날 열어두기</b>를 누르면 시간대를 골라 받을 수 있어요.';
+      hint = '쉬는 날이에요. <b>이날 열어두기</b>를 누르면 시간대를 골라 받을 수 있어요. 아무것도 없는 날로 되돌리려면 <b>정하지 않음으로 비우기</b>를 눌러요.';
     } else {
       hint = '아직 안 정한 날이에요. <b>이날 열어두기</b>를 누르면 점심·카페·저녁이 기본으로 열려요.';
     }
+
+    const clearBtn = e
+      ? '<button type="button" class="clear-day" data-act="clear-day" aria-label="' + esc(fmtMD(selDate)) + '을 아무것도 없는 날로 비우기">↩️ 정하지 않음으로 비우기</button>'
+      : '';
 
     return '<div class="host-panel" id="hostPanel">' +
       '<div class="hp-head">' +
@@ -933,7 +943,8 @@
         (isOpen ? '🌙 이날 쉬는 날로 닫기' : '☀️ 이날 열어두기') +
       '</button>' +
       (isOpen ? '<div class="slot-grid">' + grid + '</div>' : '') +
-      '<p class="hint" style="margin-top:' + (isOpen ? '0' : '10px') + '">' + hint + '</p>' +
+      clearBtn +
+      '<p class="hint" style="margin-top:10px">' + hint + '</p>' +
     '</div>';
   }
 
@@ -1353,6 +1364,55 @@
       const any = !!(prevSlots && SLOT_IDS.some(function(id){ return prevSlots[id]; }));
       const slots = any ? prevSlots : defaultOpenSlots();
       setAvailability(date, { open: true, slots: slots }, fmtMD(date) + '을 열었어요 ☀️');
+    }
+  }
+
+  function resetAvailability(date, okMsg){
+    if(!Object.prototype.hasOwnProperty.call(state.availability, date)) return Promise.resolve(false);
+    const cur = state.availability[date];
+    const prev = { open: !!cur.open, slots: normSlots(cur.slots) };
+    delete state.availability[date];
+    lastWriteAt = Date.now();
+    render(true);
+    if(!REMOTE){
+      persist();
+      if(okMsg) toast(okMsg);
+      return Promise.resolve(true);
+    }
+    return remoteDeleteAvail(date).then(function(){
+      lastWriteAt = Date.now();
+      persist();
+      if(okMsg) toast(okMsg);
+      return true;
+    }).catch(function(err){
+      console.error(err);
+      state.availability[date] = prev;
+      render(true);
+      toast('비우지 못했어요. 연결을 확인하고 다시 눌러 주세요.');
+      return false;
+    });
+  }
+
+  function clearDay(date){
+    if(date < TODAY_STR) return;
+    if(!Object.prototype.hasOwnProperty.call(state.availability, date)) return;
+    const pendCount = state.appointments.filter(function(a){ return a.date === date && a.status === 'pending'; }).length;
+    const confCount = state.appointments.filter(function(a){ return a.date === date && a.status === 'accepted'; }).length;
+    const doClear = function(){
+      resetAvailability(date, fmtMD(date) + '을 아무것도 없는 날로 비웠어요 🍃');
+    };
+    if(pendCount > 0 || confCount > 0){
+      const parts = [];
+      if(confCount > 0) parts.push('확정 약속 ' + confCount + '건');
+      if(pendCount > 0) parts.push('승인 대기 신청 ' + pendCount + '건');
+      showModal({
+        title: '이 날을 아무것도 없는 날로 비울까요?',
+        body: fmtMD(date) + '에 ' + parts.join(', ') + '이 있어요.\n약속은 그대로 남고, 이 날은 \'아직 안 정함\'으로 비워져요.',
+        okText: '아무것도 없는 날로 비우기', cancelText: '돌아가기', danger: false,
+        onOk: doClear
+      });
+    } else {
+      doClear();
     }
   }
 
@@ -1784,6 +1844,7 @@
         render(true);
         break;
       case 'toggle-day': toggleDay(getSel('h1')); break;
+      case 'clear-day': clearDay(getSel('h1')); break;
       case 'toggle-slot': toggleSlot(getSel('h1'), el.getAttribute('data-slot')); break;
       case 'accept': acceptAppt(el.getAttribute('data-id')); break;
       case 'pass': askPass(el.getAttribute('data-id')); break;
