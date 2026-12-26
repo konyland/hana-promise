@@ -330,6 +330,61 @@
   .role-main span{font-size:12.5px;color:var(--sub);line-height:1.5}
   .role-card i{font-style:normal;font-size:20px;color:#B4B8BF}
   .gate-foot{font-size:12px;color:#9A9FA8;line-height:1.6;margin-top:12px}
+
+  /* ───────── 시간 덩어리 · 30분 칩 · 확정 리스트 ───────── */
+  .slot-card.host{gap:3px;padding:11px 11px 10px}
+  .sc-time .sc-exact{font-size:14.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .sc-range{display:block;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+  .sc-def{display:block;font-size:10.5px;font-weight:700;color:#A0A4AC;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+  .slot-card.st-open .sc-range{color:#4E8B70}
+  .slot-card.st-open.on .sc-range{color:var(--accent-ink)}
+  .slot-card.st-pending .sc-range,.slot-card.st-pending .sc-def{color:#A87A2A}
+  .slot-card.st-confirmed .sc-range,.slot-card.st-confirmed .sc-def{color:#C46A7C}
+  .slot-card.st-done .sc-range,.slot-card.st-done .sc-def{color:#6E9E89}
+  .slot-card.st-personal .sc-range{color:#AEB2B9}
+  .slot-card.st-personal .sc-def{color:#B4B8BF}
+  .slot-card.st-rest .sc-range,.slot-card.st-rest .sc-def{color:#B8BCC3}
+  .slot-card.pick .sc-time b{font-size:16px}
+
+  .time-pick{margin:0 0 12px;padding:12px 12px 11px;border-radius:16px;background:#FFF7F9;border:1.5px solid #F8D2DA}
+  .tp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}
+  .tp-head b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--accent-ink)}
+  .tp-head span{font-size:11px;font-weight:700;color:#B27483;white-space:nowrap}
+  .tp-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .tp-chip{height:38px;border-radius:11px;background:#fff;border:1.5px solid #F1DCE1;font-size:13px;font-weight:800;color:#6A4A52;letter-spacing:-.01em;font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s,color .15s,transform .08s}
+  .tp-chip:active{transform:scale(.96)}
+  .tp-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 14px -8px rgba(225,73,100,.65)}
+  .tp-note{margin:9px 0 0;font-size:11px;color:#A87A86;line-height:1.45}
+  .tp-note b{color:var(--accent-ink);font-weight:800}
+
+  .bk-when{font-weight:700;color:#5A5F68}
+  .bk-when b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .view-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EFECE7;border-radius:15px;padding:4px;margin-bottom:12px}
+  .vs-btn{height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:800;color:#7C818A;letter-spacing:-.02em;transition:background .15s,color .15s,box-shadow .15s}
+  .vs-btn.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(30,20,20,.12)}
+
+  .dday{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:3px 9px;border-radius:9px;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+  .dday-today{background:var(--accent);color:#fff}
+  .dday-tomorrow{background:var(--accent-soft);color:var(--accent-ink)}
+  .dday-soon{background:var(--amber-soft);color:#9A6205}
+  .dday-far{background:#EEF0F2;color:#5E636C}
+  .dday-past{background:#E9EAED;color:#7C818A}
+  .up-card{border-color:#F6D9DF;background:linear-gradient(180deg,#FFF9FA 0%,#fff 70%)}
+  .up-list{margin-bottom:2px}
+  .up-card.is-past{border-color:var(--line);background:#FBFAF8}
+  .up-badges{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .up-when{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+  .up-when .uw-dot{color:#B9BDC4;font-weight:700}
+  .up-when .uw-slot{color:#3F444C}
+  .up-when .uw-time{color:var(--accent-ink);font-weight:800;font-variant-numeric:tabular-nums}
+  .up-card.is-done .up-when,.up-card.is-done .up-when .uw-time{color:#8B9099}
+  .up-card .bk-title{margin-top:6px}
+  .past-toggle{width:100%;display:flex;align-items:center;gap:6px;padding:12px 14px;border-radius:15px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:800;color:#5E636C;letter-spacing:-.02em;margin:18px 0 8px;text-align:left}
+  .past-toggle:active{filter:brightness(.97)}
+  .past-toggle .pt-n{font-style:normal;font-size:11px;font-weight:800;background:#E9EAED;color:#6B7280;border-radius:999px;padding:2px 7px}
+  .past-toggle .pt-arrow{margin-left:auto;font-size:11px;color:#9A9FA8;transition:transform .15s}
+  .past-toggle.open .pt-arrow{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -415,11 +470,13 @@
   const LS_ROLE = 'hana_promise_role';
 
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  // 시간대 4덩어리(DB 키는 그대로 morning / lunch / afternoon / evening).
+  //   time  : 대표 시간(신청 시 기본 선택값)  ·  range/start/end : 그 덩어리의 30분 칩 범위
   const SLOTS = [
-    { id: 'morning',   time: '11:00', name: '브런치', emoji: '🥐' },
-    { id: 'lunch',     time: '12:00', name: '점심',   emoji: '🍜' },
-    { id: 'afternoon', time: '15:00', name: '카페',   emoji: '☕' },
-    { id: 'evening',   time: '19:00', name: '저녁',   emoji: '🍷' }
+    { id: 'morning',   time: '11:00', name: '오전',     range: '09:00 ~ 11:30', start: '09:00', end: '11:30', emoji: '🌅' },
+    { id: 'lunch',     time: '12:00', name: '점심',     range: '12:00 ~ 14:30', start: '12:00', end: '14:30', emoji: '🍜' },
+    { id: 'afternoon', time: '15:00', name: '오후',     range: '15:00 ~ 17:30', start: '15:00', end: '17:30', emoji: '☕' },
+    { id: 'evening',   time: '19:00', name: '저녁·밤',  range: '18:00 ~ 21:30', start: '18:00', end: '21:30', emoji: '🌃' }
   ];
   const SLOT_IDS = SLOTS.map(function(s){ return s.id; });
 
@@ -464,6 +521,20 @@
   function hhmmss(d){
     return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function(x){ return String(x).padStart(2, '0'); }).join(':');
   }
+  // 날짜 사이의 일수(달력 날짜 기준, 시간대 영향 없음)
+  function dayDiffStr(fromStr, toStr){
+    const a = parseYmd(fromStr), b = parseYmd(toStr);
+    return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+  }
+  // D-Day 배지: 오늘 / 내일 / D-3 … (지난 날은 어제 / D+3)
+  function dDayInfo(dateStr){
+    const d = dayDiffStr(TODAY_STR, dateStr);
+    if(d === 0) return { diff: d, label: '오늘', cls: 'today' };
+    if(d === 1) return { diff: d, label: '내일', cls: 'tomorrow' };
+    if(d > 1) return { diff: d, label: 'D-' + d, cls: d <= 7 ? 'soon' : 'far' };
+    if(d === -1) return { diff: d, label: '어제', cls: 'past' };
+    return { diff: d, label: 'D+' + (-d), cls: 'past' };
+  }
 
   /* ══════════ 공통 유틸 ══════════ */
   function esc(s){
@@ -475,6 +546,43 @@
   function slotOf(id){
     for(let i = 0; i < SLOTS.length; i++){ if(SLOTS[i].id === id) return SLOTS[i]; }
     return { id: id, time: '', name: '약속', emoji: '📌' };
+  }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function toMin(hhmm){ const p = String(hhmm || '').split(':').map(Number); return p[0] * 60 + p[1]; }
+  function fromMin(m){ return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+  // 한 시간대(덩어리) 안의 30분 단위 시간 칩 목록. 예) evening → 18:00 … 21:30 (8개)
+  function slotTimes(slotId){
+    const s = slotOf(slotId);
+    const out = [];
+    if(!s.start || !s.end) return out;
+    for(let m = toMin(s.start); m <= toMin(s.end); m += 30) out.push(fromMin(m));
+    return out;
+  }
+  function isTimeInSlot(slotId, t){
+    const s = slotOf(slotId);
+    const v = String(t == null ? '' : t).trim();
+    if(!s.start || !s.end || !/^\d{2}:\d{2}$/.test(v)) return false;
+    const m = toMin(v);
+    return m >= toMin(s.start) && m <= toMin(s.end);
+  }
+  // 신청 시 정확한 시간: 그 덩어리 범위 안의 HH:MM 이면 그대로, 아니면 덩어리 대표 시간
+  function normTime(slotId, t){
+    const v = String(t == null ? '' : t).trim();
+    if(isTimeInSlot(slotId, v)) return v;
+    return slotOf(slotId).time || '';
+  }
+  // 약속 하나의 만나는 시간 표시값. exact_time 이 비어 있는 기존 행('' 또는 undefined·null)은
+  // 그 slot_id 의 대표 시간(11:00 / 12:00 / 15:00 / 19:00)으로 자연스럽게 보여준다.
+  function apptTime(a){
+    const v = String(a && a.exactTime != null ? a.exactTime : '').trim();
+    if(/^\d{2}:\d{2}$/.test(v)) return v;
+    return slotOf(a && a.slotId).time || '';
+  }
+  // 예) "저녁·밤 · 18:30"
+  function apptWhen(a){
+    const s = slotOf(a && a.slotId);
+    const t = apptTime(a);
+    return s.name + (t ? ' · ' + t : '');
   }
   function slotIdx(id){
     for(let i = 0; i < SLOTS.length; i++){ if(SLOTS[i].id === id) return i; }
@@ -502,7 +610,7 @@
 
   /* ══════════ 상태 ══════════ */
   let state = { availability: {}, appointments: [] };
-  let ui = { role: null, tab: 1, months: {}, sel: {}, sheet: null, modalCb: null, lastSync: null, syncError: false, errNotified: false };
+  let ui = { role: null, tab: 1, months: {}, sel: {}, sheet: null, modalCb: null, lastSync: null, syncError: false, errNotified: false, calView: 'list', pastOpen: false };
 
   let syncing = false;
   let remoteInitDone = false;
@@ -527,6 +635,7 @@
         id: String(a.id || newId()),
         date: String(a.date),
         slotId: String(a.slotId),
+        exactTime: String(a.exactTime == null ? '' : a.exactTime),
         place: String(a.place || ''),
         memo: String(a.memo || ''),
         status: stt,
@@ -565,9 +674,9 @@
 
     const now = Date.now();
     const appts = [
-      { id: 'demo-done', date: ymd(addDays(TODAY, -5)), slotId: 'evening', place: '을지로 노가리 골목', memo: '퇴근하고 오랜만에 한잔 어때요? 🍺', status: 'accepted', done: true, createdAt: new Date(now - 9 * 86400000).toISOString(), respondedAt: new Date(now - 8.5 * 86400000).toISOString() },
-      { id: 'demo-pending', date: ymd(addDays(TODAY, 3)), slotId: 'afternoon', place: '성수 카페 어니언', memo: '오후에 커피 한 잔 어때요? ☕', status: 'pending', done: false, createdAt: new Date(now - 2 * 3600000).toISOString(), respondedAt: null },
-      { id: 'demo-accepted', date: ymd(addDays(TODAY, 5)), slotId: 'evening', place: '성수 골목 이자카야', memo: '퇴근하고 저녁 먹어요 🍢', status: 'accepted', done: false, createdAt: new Date(now - 26 * 3600000).toISOString(), respondedAt: new Date(now - 20 * 3600000).toISOString() }
+      { id: 'demo-done', date: ymd(addDays(TODAY, -5)), slotId: 'evening', exactTime: '19:00', place: '을지로 노가리 골목', memo: '퇴근하고 오랜만에 한잔 어때요? 🍺', status: 'accepted', done: true, createdAt: new Date(now - 9 * 86400000).toISOString(), respondedAt: new Date(now - 8.5 * 86400000).toISOString() },
+      { id: 'demo-pending', date: ymd(addDays(TODAY, 3)), slotId: 'afternoon', exactTime: '15:30', place: '성수 카페 어니언', memo: '오후에 커피 한 잔 어때요? ☕', status: 'pending', done: false, createdAt: new Date(now - 2 * 3600000).toISOString(), respondedAt: null },
+      { id: 'demo-accepted', date: ymd(addDays(TODAY, 5)), slotId: 'evening', exactTime: '18:30', place: '성수 골목 이자카야', memo: '퇴근하고 저녁 먹어요 🍢', status: 'accepted', done: false, createdAt: new Date(now - 26 * 3600000).toISOString(), respondedAt: new Date(now - 20 * 3600000).toISOString() }
     ];
     return { availability: av, appointments: appts };
   }
@@ -620,6 +729,7 @@
       id: String(r.id),
       date: String(r.date).slice(0, 10),
       slotId: String(r.slot_id),
+      exactTime: String(r.exact_time == null ? '' : r.exact_time),
       place: String(r.place || ''),
       memo: String(r.memo || ''),
       status: r.status,
@@ -632,7 +742,7 @@
   async function remoteFetchAll(){
     const results = await Promise.all([
       sb('GET', '/rest/v1/hana_availability?select=date,is_open,slots'),
-      sb('GET', '/rest/v1/hana_appointments?select=id,date,slot_id,place,memo,status,done,created_at,responded_at&order=created_at.asc')
+      sb('GET', '/rest/v1/hana_appointments?select=id,date,slot_id,exact_time,place,memo,status,done,created_at,responded_at&order=created_at.asc')
     ]);
     const av = {};
     const ap = [];
@@ -657,7 +767,7 @@
 
   async function remoteInsertAppt(draft){
     const rows = await sb('POST', '/rest/v1/hana_appointments',
-      [ { date: draft.date, slot_id: draft.slotId, place: draft.place, memo: draft.memo, status: 'pending', done: false } ],
+      [ { date: draft.date, slot_id: draft.slotId, exact_time: draft.exactTime || '', place: draft.place, memo: draft.memo, status: 'pending', done: false } ],
       'return=representation');
     if(!rows || !rows[0]) throw new Error('빈 응답');
     return dbToAppt(rows[0]);
@@ -674,7 +784,19 @@
   /* ══════════ 파생 데이터 ══════════ */
   function sortAppt(a, b){
     if(a.date !== b.date) return a.date < b.date ? -1 : 1;
-    return slotIdx(a.slotId) - slotIdx(b.slotId);
+    const si = slotIdx(a.slotId) - slotIdx(b.slotId);
+    if(si !== 0) return si;
+    return String(apptTime(a)).localeCompare(String(apptTime(b)));
+  }
+  // 탭3 리스트: 다가오는 확정 약속(날짜 가까운 순) / 지난 약속(최근 순)
+  function upcomingAppts(){
+    return state.appointments.filter(function(a){ return a.status === 'accepted' && !a.done && a.date >= TODAY_STR; }).sort(sortAppt);
+  }
+  function pastAppts(){
+    return state.appointments.filter(function(a){ return a.status === 'accepted' && (a.done || a.date < TODAY_STR); }).sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return slotIdx(b.slotId) - slotIdx(a.slotId);
+    });
   }
   function pendingAppts(){
     return state.appointments.filter(function(a){ return a.status === 'pending'; }).sort(sortAppt);
@@ -740,7 +862,7 @@
     ui.role = role;
     lsSet(LS_ROLE, role);
     writeRoleToUrl(role);
-    ui.tab = 1; ui.months = {}; ui.sel = {}; ui.sheet = null;
+    ui.tab = 1; ui.months = {}; ui.sel = {}; ui.sheet = null; ui.calView = 'list'; ui.pastOpen = false;
     sheetWrap.classList.remove('open');
     roleWrap.classList.remove('open');
     render(false);
@@ -879,13 +1001,13 @@
     const bk = bks.filter(function(a){ return a.slotId === s.id && (a.status === 'pending' || a.status === 'accepted'); })[0];
     if(bk){
       if(bk.status === 'accepted'){
-        return { st: bk.done ? 'done' : 'confirmed', badge: bk.done ? '완료' : '약속 확정', dis: true, on: true, guest: '석훈' };
+        return { st: bk.done ? 'done' : 'confirmed', badge: bk.done ? '완료' : '약속 확정', dis: true, on: true, guest: '석훈', exact: apptTime(bk) };
       }
-      return { st: 'pending', badge: '승인 대기', dis: true, on: true, guest: '석훈' };
+      return { st: 'pending', badge: '승인 대기', dis: true, on: true, guest: '석훈', exact: apptTime(bk) };
     }
     const isOpen = !!(e && e.open);
-    if(isOpen && e.slots && e.slots[s.id]) return { st: 'open', badge: '열림', dis: false, on: true, guest: '' };
-    return { st: 'personal', badge: '닫힘', dis: false, on: false, guest: '' };
+    if(isOpen && e.slots && e.slots[s.id]) return { st: 'open', badge: '열림', dis: false, on: true, guest: '', exact: '' };
+    return { st: 'personal', badge: '닫힘', dis: false, on: false, guest: '', exact: '' };
   }
 
   function hostPanelHTML(selDate){
@@ -910,23 +1032,29 @@
     const grid = SLOTS.map(function(s){
       const stt = hostSlotState(e, s, bks);
       const right = stt.dis
-        ? (stt.guest ? '<span class="sc-guest">' + esc(stt.guest) + '</span>' : '')
+        ? ''
         : '<span class="mini-sw ' + (stt.on ? 'on' : '') + '"></span>';
+      const sub = stt.exact
+        ? ('석훈 ' + (stt.st === 'pending' ? '신청' : '약속'))
+        : ('기본 ' + s.time);
+      const aria = s.name + ' ' + s.range + ' · ' + stt.badge + (stt.exact ? ' · ' + stt.exact : '');
       return '<button type="button" class="slot-card host st-' + stt.st + '" data-act="toggle-slot" data-slot="' + s.id + '"' +
         (stt.dis ? ' disabled' : '') + ' aria-pressed="' + (stt.on ? 'true' : 'false') + '" ' +
-        'aria-label="' + s.time + ' ' + s.name + ' · ' + stt.badge + '">' +
+        'aria-label="' + esc(aria) + '">' +
         '<span class="sc-top"><span class="sc-emoji">' + s.emoji + '</span><span class="bdg bdg-' + stt.st + '">' + stt.badge + '</span></span>' +
-        '<span class="sc-bottom"><span class="sc-time"><b>' + s.time + '</b><span>' + s.name + '</span></span>' + right + '</span>' +
+        '<span class="sc-time"><b>' + esc(s.name) + '</b>' + (stt.exact ? '<span class="sc-exact">' + esc(stt.exact) + '</span>' : '') + '</span>' +
+        '<span class="sc-range">' + esc(s.range) + '</span>' +
+        '<span class="sc-bottom"><span class="sc-def">' + esc(sub) + '</span>' + right + '</span>' +
       '</button>';
     }).join('');
 
     let hint = '';
     if(isOpen){
-      hint = '카드를 누르면 그 시간대를 <b>열림</b> ↔ <b>닫힘</b>으로 바꿔요. 신청이 들어오면 <b>승인 대기</b>로 표시돼요.';
+      hint = '카드를 누르면 그 시간대(오전·점심·오후·저녁·밤 덩어리)를 <b>열림</b> ↔ <b>닫힘</b>으로 바꿔요. 석훈이가 그 안에서 정확한 시간을 골라 신청하면 <b>승인 대기</b>로 표시돼요.';
     } else if(isRest){
       hint = '쉬는 날이에요. <b>이날 열어두기</b>를 누르면 시간대를 골라 받을 수 있어요. 아무것도 없는 날로 되돌리려면 <b>정하지 않음으로 비우기</b>를 눌러요.';
     } else {
-      hint = '아직 안 정한 날이에요. <b>이날 열어두기</b>를 누르면 점심·카페·저녁이 기본으로 열려요.';
+      hint = '아직 안 정한 날이에요. <b>이날 열어두기</b>를 누르면 점심·오후·저녁·밤이 기본으로 열려요.';
     }
 
     const clearBtn = e
@@ -985,7 +1113,7 @@
     const md = monthOf('g1');
     const st = monthStats(md);
     return '<h1 class="page-title">약속 잡기</h1>' +
-      '<p class="page-desc">하나가 <b>열어둔 날</b>만 초록색이에요. 날짜를 눌러 시간대를 고르고 약속을 신청해 보세요.</p>' +
+      '<p class="page-desc">하나가 <b>열어둔 날</b>만 초록색이에요. 날짜를 누르고 시간대를 고른 뒤, 30분 단위로 만날 시간을 정해 신청해 보세요.</p>' +
       '<div class="guest-banner">' +
         '<div class="ava" style="background:#FFE4EA">🙋</div>' +
         '<div><b>하나가 연 날에 신청해요</b><p>닫힌 날은 왜 안 되는지 보이지 않아요. 열린 날만 골라 신청할 수 있어요.</p></div>' +
@@ -1003,7 +1131,7 @@
           '<span class="lg"><i class="dot pen"></i>승인 대기</span>' +
         '</div>' +
       '</div>' +
-      '<div class="tip-card"><span class="tip-emoji">☀️</span><div>이번 달 열린 날은 <b>' + st.open + '일</b>. 날짜를 누르면 시간대 블록이 뜨고, <b>열림</b> 블록을 골라 <b>약속 신청</b>을 보낼 수 있어요.</div></div>';
+      '<div class="tip-card"><span class="tip-emoji">☀️</span><div>이번 달 열린 날은 <b>' + st.open + '일</b>. 날짜를 누르면 오전·점심·오후·저녁·밤 시간대가 뜨고, <b>열림</b> 덩어리를 고르면 그 안에서 30분 단위로 정확한 시간을 고를 수 있어요.</div></div>';
   }
 
   /* ══════════ 약속 카드 ══════════ */
@@ -1038,7 +1166,7 @@
       '<div class="bk-main">' +
         '<div class="bk-time">' +
           (opts.withDate !== false ? '<span class="bk-date">' + fmtMD(a.date) + '</span>' : '') +
-          '<span>' + s.emoji + ' ' + s.time + ' ' + s.name + '</span>' + pill +
+          '<span class="bk-when">' + s.emoji + ' ' + esc(s.name) + ' · <b>' + esc(apptTime(a)) + '</b></span>' + pill +
         '</div>' +
         '<div class="bk-title">' + esc(apptTitle(a, role)) + '</div>' +
         (a.place ? '<div class="bk-line">📍 ' + esc(a.place) + '</div>' : '') +
@@ -1053,7 +1181,7 @@
     return '<div class="bk-card is-muted">' +
       '<span class="bk-ico" aria-hidden="true">🌙</span>' +
       '<div class="bk-main">' +
-        '<div class="bk-time"><span class="bk-date">' + fmtMD(a.date) + '</span><span>' + s.emoji + ' ' + s.time + ' ' + s.name + '</span><span class="pill pill-rest">정중히 패스</span></div>' +
+        '<div class="bk-time"><span class="bk-date">' + fmtMD(a.date) + '</span><span class="bk-when">' + s.emoji + ' ' + esc(s.name) + ' · <b>' + esc(apptTime(a)) + '</b></span><span class="pill pill-rest">정중히 패스</span></div>' +
         '<div class="bk-title">' + esc(apptTitle(a, role)) + '</div>' +
         '<div class="bk-line">' + (role === 'hana'
           ? '석훈이에게 「이번엔 어려워요」로 부드럽게 안내됐어요.'
@@ -1112,28 +1240,108 @@
   }
 
   /* ══════════ 확정 캘린더 탭 (둘 공통) ══════════ */
+  // 리스트 카드 한 장: D-Day 배지 · 날짜 · 정확한 시간 · 장소 · 메모 · 완료 체크 · 취소
+  function apptListCard(a, role, mode){
+    const s = slotOf(a.slotId);
+    const isDone = a.status === 'accepted' && a.done;
+    const dd = dDayInfo(a.date);
+    const ddBadge = mode === 'past'
+      ? '<span class="dday dday-past">' + (isDone ? '완료' : dd.label) + '</span>'
+      : '<span class="dday dday-' + dd.cls + '">' + dd.label + '</span>';
+    const pill = isDone ? '<span class="pill pill-done">✓ 완료</span>' : '<span class="pill pill-conf">약속 확정</span>';
+    const cbx = '<input type="checkbox" class="cbx" data-act="toggle-done" data-id="' + esc(a.id) + '"' + (isDone ? ' checked' : '') + ' aria-label="' + esc(apptTitle(a, role)) + ' 완료 체크">';
+    const actions = '<button type="button" class="btn-ghost btn-danger-soft" data-act="cancel" data-id="' + esc(a.id) + '">약속 취소</button>';
+    return '<div class="bk-card up-card' + (isDone ? ' is-done' : '') + (mode === 'past' ? ' is-past' : '') + '">' + cbx +
+      '<div class="bk-main">' +
+        '<div class="up-badges">' + ddBadge + pill + '</div>' +
+        '<div class="up-when">' +
+          '<span class="bk-date">' + fmtMD(a.date) + '</span>' +
+          '<span class="uw-dot">·</span>' +
+          '<span class="uw-slot">' + s.emoji + ' ' + esc(s.name) + '</span>' +
+          '<span class="uw-dot">·</span>' +
+          '<span class="uw-time">' + esc(apptTime(a)) + '</span>' +
+        '</div>' +
+        '<div class="bk-title">' + esc(apptTitle(a, role)) + '</div>' +
+        (a.place ? '<div class="bk-line">📍 ' + esc(a.place) + '</div>' : '') +
+        (a.memo ? '<div class="bk-memo">“' + esc(a.memo) + '”</div>' : '') +
+        '<div class="bk-actions">' + actions + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // 리스트 뷰: 다가오는 확정 약속(최상단) → 승인 대기 중인 신청 → 지난 약속(접힘)
+  function calListHTML(role){
+    const up = upcomingAppts();
+    const past = pastAppts();
+    const pend = pendingAppts();
+    let html = '';
+    if(up.length){
+      html += '<div class="sec-title">📌 다가오는 확정 약속<i class="cnt">' + up.length + '</i></div>' +
+        '<div class="up-list" id="upcomingList">' + up.map(function(a){ return apptListCard(a, role, 'up'); }).join('') + '</div>';
+    } else {
+      html += '<div class="sec-title">📌 다가오는 확정 약속</div>' +
+        '<div class="empty"><span class="big">🗓️</span>다가오는 확정 약속이 없어요.<br>' +
+        (role === 'hana' ? '석훈이가 신청하면 <b>받은 신청</b>에서 수락해 주세요.' : '하나가 연 날에 <b>약속 잡기</b>에서 신청해 보세요.') + '</div>';
+    }
+    if(pend.length){
+      html += '<div class="sec-title">⏳ 승인 대기 중인 신청<i class="cnt">' + pend.length + '</i></div>' +
+        '<div id="pendingInCal">' + pend.map(function(a){ return apptCard(a, role); }).join('') + '</div>';
+    }
+    if(past.length){
+      html += '<button type="button" class="past-toggle' + (ui.pastOpen ? ' open' : '') + '" data-act="toggle-past" aria-expanded="' + (ui.pastOpen ? 'true' : 'false') + '">' +
+        '🗂️ 지난 약속<i class="pt-n">' + past.length + '</i><span class="pt-arrow">▾</span></button>';
+      if(ui.pastOpen){
+        html += '<div id="pastList">' + past.map(function(a){ return apptListCard(a, role, 'past'); }).join('') + '</div>';
+      }
+    }
+    return html;
+  }
+
   function renderCalTab(){
     const role = ui.role;
     const key = 'cal' + role;
     const sel = getSel(key);
     const md = monthOf(key);
     const st = monthStats(md);
-    const selBks = state.appointments.filter(function(a){ return a.date === sel && (a.status === 'pending' || a.status === 'accepted'); }).sort(sortAppt);
-    const e = state.availability[sel];
-    const dayOpen = !!(e && e.open);
-    const dayRest = !!(e && !e.open);
+    const view = ui.calView === 'calendar' ? 'calendar' : 'list';
 
-    let selHtml;
-    if(selBks.length){
-      selHtml = selBks.map(function(a){ return apptCard(a, role, { withDate: false }); }).join('');
-    } else if(dayRest){
-      selHtml = '<div class="empty"><span class="big">🌙</span>' +
-        (role === 'hana' ? '쉬는 날이에요.<br>아무 약속도 잡지 않고 푹 쉬어요.' : '하나가 쉬는 날로 닫아둔 날이에요.') + '</div>';
-    } else if(dayOpen){
-      selHtml = '<div class="empty"><span class="big">☀️</span>열린 날이지만 아직 잡힌 약속은 없어요.<br>' +
-        (role === 'hana' ? '석훈이가 신청하면 여기에 나타나요.' : '‘약속 잡기’ 탭에서 이 날에 신청해 보세요.') + '</div>';
+    const switcher = '<div class="view-switch" role="tablist" aria-label="확정 약속 보기 방식">' +
+      '<button type="button" class="vs-btn' + (view === 'list' ? ' on' : '') + '" data-act="cal-view" data-view="list" role="tab" aria-selected="' + (view === 'list' ? 'true' : 'false') + '">📋 리스트</button>' +
+      '<button type="button" class="vs-btn' + (view === 'calendar' ? ' on' : '') + '" data-act="cal-view" data-view="calendar" role="tab" aria-selected="' + (view === 'calendar' ? 'true' : 'false') + '">🗓️ 달력</button>' +
+    '</div>';
+
+    let body;
+    if(view === 'list'){
+      body = calListHTML(role);
     } else {
-      selHtml = '<div class="empty"><span class="big">🍃</span>약속이 없는 날이에요.</div>';
+      const selBks = state.appointments.filter(function(a){ return a.date === sel && (a.status === 'pending' || a.status === 'accepted'); }).sort(sortAppt);
+      const e = state.availability[sel];
+      const dayOpen = !!(e && e.open);
+      const dayRest = !!(e && !e.open);
+
+      let selHtml;
+      if(selBks.length){
+        selHtml = selBks.map(function(a){ return apptCard(a, role, { withDate: false }); }).join('');
+      } else if(dayRest){
+        selHtml = '<div class="empty"><span class="big">🌙</span>' +
+          (role === 'hana' ? '쉬는 날이에요.<br>아무 약속도 잡지 않고 푹 쉬어요.' : '하나가 쉬는 날로 닫아둔 날이에요.') + '</div>';
+      } else if(dayOpen){
+        selHtml = '<div class="empty"><span class="big">☀️</span>열린 날이지만 아직 잡힌 약속은 없어요.<br>' +
+          (role === 'hana' ? '석훈이가 신청하면 여기에 나타나요.' : '‘약속 잡기’ 탭에서 이 날에 신청해 보세요.') + '</div>';
+      } else {
+        selHtml = '<div class="empty"><span class="big">🍃</span>약속이 없는 날이에요.</div>';
+      }
+
+      body = '<div class="card cal-card">' + calendarHTML(md.y, md.m, 'cal') +
+          '<div class="legend">' +
+            '<span class="lg"><i class="dot conf"></i>약속 확정</span>' +
+            '<span class="lg"><i class="dot pen"></i>승인 대기</span>' +
+            '<span class="lg"><i class="dot done"></i>완료</span>' +
+            '<span class="lg"><span class="moon-lg">🌙</span>쉬는 날</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sec-title">📌 ' + fmtMD(sel) + ' 일정' + (sel === TODAY_STR ? '<span class="pill pill-today">오늘</span>' : '') + '</div>' +
+        selHtml;
     }
 
     return '<h1 class="page-title">' + (role === 'hana' ? '약속 캘린더' : '내 캘린더') + '</h1>' +
@@ -1143,16 +1351,7 @@
         '<div class="stat s-pend"><b>' + st.pending + '</b><span>승인 대기</span></div>' +
         '<div class="stat s-done"><b>' + st.done + '</b><span>완료</span></div>' +
       '</div>' +
-      '<div class="card cal-card">' + calendarHTML(md.y, md.m, 'cal') +
-        '<div class="legend">' +
-          '<span class="lg"><i class="dot conf"></i>약속 확정</span>' +
-          '<span class="lg"><i class="dot pen"></i>승인 대기</span>' +
-          '<span class="lg"><i class="dot done"></i>완료</span>' +
-          '<span class="lg"><span class="moon-lg">🌙</span>쉬는 날</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="sec-title">📌 ' + fmtMD(sel) + ' 일정' + (sel === TODAY_STR ? '<span class="pill pill-today">오늘</span>' : '') + '</div>' +
-      selHtml;
+      switcher + body;
   }
 
   /* ══════════ 공유 · 설정 탭 ══════════ */
@@ -1233,7 +1432,7 @@
 
   /* ══════════ 석훈: 약속 신청 시트 ══════════ */
   function openSheet(dateStr){
-    ui.sheet = { date: dateStr, slotId: null, place: '', memo: '', busy: false };
+    ui.sheet = { date: dateStr, slotId: null, time: '', place: '', memo: '', busy: false };
     renderSheet();
     sheetWrap.classList.add('open');
   }
@@ -1247,6 +1446,31 @@
     const m = document.getElementById('inMemo');
     if(p) ui.sheet.place = p.value;
     if(m) ui.sheet.memo = m.value;
+  }
+  // 시간대 덩어리 고르기 → 그 안의 대표 시간이 자동 선택된다(칩을 안 눌러도 바로 신청 가능)
+  function sheetPickSlot(slotId){
+    const sh = ui.sheet;
+    if(!sh) return;
+    if(slotIdx(slotId) > SLOTS.length - 1) return;
+    const e = state.availability[sh.date];
+    if(!e || !e.open || !e.slots || !e.slots[slotId]) return;
+    const taken = state.appointments.some(function(a){
+      return a.date === sh.date && a.slotId === slotId && (a.status === 'pending' || a.status === 'accepted');
+    });
+    if(taken) return;
+    readSheetInputs();
+    sh.slotId = slotId;
+    sh.time = slotOf(slotId).time;
+    renderSheet();
+  }
+  // 그 덩어리 안의 30분 단위 칩으로 정확한 시간 고르기
+  function sheetPickTime(t){
+    const sh = ui.sheet;
+    if(!sh || !sh.slotId) return;
+    if(slotTimes(sh.slotId).indexOf(t) < 0) return;
+    readSheetInputs();
+    sh.time = t;
+    renderSheet();
   }
 
   function renderSheet(){
@@ -1275,20 +1499,43 @@
         const on = selectable && sh.slotId === s.id;
         const badgeCls = on ? 'picked' : st;
         const badgeTxt = on ? '✓ 선택됨' : badge;
-        return '<button type="button" class="slot-card st-' + st + (on ? ' on' : '') + '" data-slot="' + s.id + '"' +
+        const def = (bk && bk.status === 'pending')
+          ? ('석훈 신청 ' + apptTime(bk))
+          : (bk && bk.status === 'accepted'
+            ? ('약속 시간 ' + apptTime(bk))
+            : (on && sh.time && sh.time !== s.time ? ('선택 ' + sh.time) : ('기본 ' + s.time)));
+        return '<button type="button" class="slot-card pick st-' + st + (on ? ' on' : '') + '" data-slot="' + s.id + '"' +
           (dis ? ' disabled' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '" ' +
-          'aria-label="' + s.time + ' ' + s.name + ' · ' + badgeTxt + '">' +
+          'aria-label="' + esc(s.name + ' ' + s.range + ' · ' + badgeTxt) + '">' +
           '<span class="sc-top"><span class="sc-emoji">' + s.emoji + '</span><span class="bdg bdg-' + badgeCls + '">' + badgeTxt + '</span></span>' +
-          '<span class="sc-bottom"><span class="sc-time"><b>' + s.time + '</b><span>' + s.name + '</span></span></span>' +
+          '<span class="sc-time"><b>' + esc(s.name) + '</b></span>' +
+          '<span class="sc-range">' + esc(s.range) + '</span>' +
+          '<span class="sc-def">' + esc(def) + '</span>' +
         '</button>';
       }).join('');
 
       const chosen = sh.slotId ? slotOf(sh.slotId) : null;
+      if(chosen && slotTimes(chosen.id).indexOf(sh.time) < 0){
+        // 덩어리만 골랐으면 그 덩어리의 대표 시간이 자동 선택된다
+        sh.time = chosen.time;
+      }
+      const picker = chosen
+        ? '<div class="time-pick" id="timePick">' +
+            '<div class="tp-head"><b>⏰ 몇 시에 만날까요?</b><span>' + esc(chosen.name + ' ' + chosen.range) + '</span></div>' +
+            '<div class="tp-chips">' + slotTimes(chosen.id).map(function(t){
+              const tOn = t === sh.time;
+              return '<button type="button" class="tp-chip' + (tOn ? ' on' : '') + '" data-time="' + t + '" aria-pressed="' + (tOn ? 'true' : 'false') + '">' + t + '</button>';
+            }).join('') + '</div>' +
+            '<p class="tp-note">' + esc(chosen.name) + ' 시간대는 30분 단위로 골라요. 지금 선택: <b>' + esc(sh.time) + '</b></p>' +
+          '</div>'
+        : '';
+
       const foot = chosen
-        ? ('선택한 시간: ' + chosen.time + ' ' + chosen.name + ' · 하나가 수락하면 확정돼요')
+        ? ('선택한 시간: ' + apptWhen({ slotId: sh.slotId, exactTime: sh.time }) + ' · 하나가 수락하면 확정돼요')
         : (hasAvail ? '시간대를 먼저 골라 주세요 · 하나가 수락하면 확정돼요' : '지금은 신청할 수 있는 시간대가 없어요');
 
       body = '<div class="slot-grid">' + blocks + '</div>' +
+        picker +
         '<div class="legend" style="margin-top:0;padding-top:8px">' +
           '<span class="lg"><i class="bdg bdg-open" style="padding:2px 6px">열림</i>신청 가능</span>' +
           '<span class="lg"><i class="bdg bdg-personal" style="padding:2px 6px">닫힘</i>선택 불가</span>' +
@@ -1298,7 +1545,7 @@
         '<div class="field"><label for="inPlace">장소 <small>(선택)</small></label>' +
           '<input id="inPlace" type="text" maxlength="40" autocomplete="off" value="' + esc(sh.place) + '" placeholder="예: 성수 카페 어니언"></div>' +
         '<div class="field"><label for="inMemo">메모 <small>(선택)</small></label>' +
-          '<textarea id="inMemo" maxlength="120" placeholder="예: 오후 3시쯤 도착할 수 있어!">' + esc(sh.memo) + '</textarea></div>' +
+          '<textarea id="inMemo" maxlength="120" placeholder="예: 저녁 6시 반쯤 도착할 수 있어!">' + esc(sh.memo) + '</textarea></div>' +
         '<button type="button" class="btn-primary" data-sheet-act="submit"' + (sh.slotId && !sh.busy ? '' : ' disabled') + '>' + (sh.busy ? '보내는 중…' : '약속 신청하기') + '</button>' +
         '<p class="sheet-foot">' + foot + '</p>';
     }
@@ -1307,7 +1554,7 @@
       '<div class="sheet-head">' +
         '<div>' +
           '<div class="sheet-date">' + fmtMD(sh.date) + '</div>' +
-          '<div class="sheet-sub">' + (dayOpen ? '하나가 열어둔 시간대를 골라 주세요' : '이 날은 하나가 쉬는 날로 닫아뒀어요') + '</div>' +
+          '<div class="sheet-sub">' + (dayOpen ? '시간대를 고르고, 몇 시에 만날지 정해 주세요' : '이 날은 하나가 쉬는 날로 닫아뒀어요') + '</div>' +
         '</div>' +
         '<button type="button" class="sheet-close" data-sheet-act="close" aria-label="닫기">✕</button>' +
       '</div>' + body;
@@ -1429,8 +1676,8 @@
       return;
     }
     setAvailability(date, { open: true, slots: slots }, slots[slotId]
-      ? (s.time + ' ' + s.name + ' 시간대를 열었어요 ☀️')
-      : (s.time + ' ' + s.name + ' 시간대를 닫았어요'));
+      ? (s.name + ' 시간대(' + s.range + ')를 열었어요 ☀️')
+      : (s.name + ' 시간대를 닫았어요'));
   }
 
   /* ══════════ 액션: 약속 상태 변경 ══════════ */
@@ -1492,7 +1739,7 @@
     const s = slotOf(a.slotId);
     showModal({
       title: '이 신청을 정중히 패스할까요?',
-      body: fmtMD(a.date) + ' ' + s.time + ' ' + s.name + ' · ' + apptTitle(a, 'hana') + '\n석훈이에게는 「이번엔 어려워요」로 부드럽게 안내돼요.',
+      body: fmtMD(a.date) + ' ' + s.emoji + ' ' + apptWhen(a) + ' · ' + apptTitle(a, 'hana') + '\n석훈이에게는 「이번엔 어려워요」로 부드럽게 안내돼요.',
       okText: '정중히 패스', cancelText: '돌아가기', danger: true,
       onOk: function(){ passAppt(id); }
     });
@@ -1504,7 +1751,7 @@
     const wasPending = a.status === 'pending';
     showModal({
       title: wasPending ? '이 신청을 취소할까요?' : '이 약속을 취소할까요?',
-      body: fmtMD(a.date) + ' ' + s.time + ' ' + s.name + ' · ' + apptTitle(a, ui.role) + '\n취소하면 달력과 목록에서 사라져요.',
+      body: fmtMD(a.date) + ' ' + s.emoji + ' ' + apptWhen(a) + ' · ' + apptTitle(a, ui.role) + '\n취소하면 달력과 목록에서 사라져요.',
       okText: wasPending ? '신청 취소' : '약속 취소', cancelText: '돌아가기', danger: true,
       onOk: function(){ cancelAppt(id); }
     });
@@ -1535,6 +1782,7 @@
     const draft = {
       date: sh.date,
       slotId: sh.slotId,
+      exactTime: normTime(sh.slotId, sh.time),
       place: String(sh.place || '').trim().slice(0, 60),
       memo: String(sh.memo || '').trim().slice(0, 160),
       status: 'pending',
@@ -1546,7 +1794,7 @@
         created = await remoteInsertAppt(draft);
       } else {
         created = {
-          id: newId(), date: draft.date, slotId: draft.slotId, place: draft.place, memo: draft.memo,
+          id: newId(), date: draft.date, slotId: draft.slotId, exactTime: draft.exactTime, place: draft.place, memo: draft.memo,
           status: 'pending', done: false, createdAt: new Date().toISOString(), respondedAt: null
         };
       }
@@ -1843,6 +2091,14 @@
         ui.sel['cal' + ui.role] = el.getAttribute('data-date');
         render(true);
         break;
+      case 'cal-view':
+        ui.calView = el.getAttribute('data-view') === 'calendar' ? 'calendar' : 'list';
+        render(true);
+        break;
+      case 'toggle-past':
+        ui.pastOpen = !ui.pastOpen;
+        render(true);
+        break;
       case 'toggle-day': toggleDay(getSel('h1')); break;
       case 'clear-day': clearDay(getSel('h1')); break;
       case 'toggle-slot': toggleSlot(getSel('h1'), el.getAttribute('data-slot')); break;
@@ -1864,12 +2120,15 @@
 
   /* ── 시트 이벤트 ── */
   sheetEl.addEventListener('click', function(ev){
+    const tb = ev.target.closest ? ev.target.closest('[data-time]') : null;
+    if(tb){
+      sheetPickTime(tb.getAttribute('data-time'));
+      return;
+    }
     const sb = ev.target.closest ? ev.target.closest('[data-slot]') : null;
     if(sb){
       if(sb.disabled) return;
-      readSheetInputs();
-      ui.sheet.slotId = sb.getAttribute('data-slot');
-      renderSheet();
+      sheetPickSlot(sb.getAttribute('data-slot'));
       return;
     }
     const act = ev.target.closest ? ev.target.closest('[data-sheet-act]') : null;
