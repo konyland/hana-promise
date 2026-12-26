@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>하나랑약속잡기</title>
+<style>
+  :root{
+    --ink:#23252B; --sub:#7C818A; --line:#ECE9E4; --soft:#FAF8F5;
+    --accent:#E9556D; --accent-soft:#FFE8ED; --accent-ink:#C93A53;
+    --green:#16A36A; --green-soft:#E3F6EE; --green-ink:#0E7C50;
+    --amber:#E39A1C; --amber-soft:#FFF3DA; --amber-ink:#A96C05;
+    --gray:#A1A6AE; --gray-soft:#F0F1F3;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  [hidden]{display:none !important}
+  body{
+    margin:0;overflow:hidden;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif,"Apple Color Emoji","Noto Color Emoji";
+    background:radial-gradient(1200px 600px at 12% 8%,#ffe9e4 0%,transparent 60%),
+               radial-gradient(900px 520px at 88% 92%,#dff1ee 0%,transparent 55%),#f4f1ed;
+    display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:20px;
+    color:var(--ink);letter-spacing:-.01em;
+  }
+  button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}
+  input,textarea{font:inherit}
+  .phone{
+    position:relative;width:430px;height:min(900px,calc(100dvh - 40px));
+    background:#fff;border-radius:40px;overflow:hidden;
+    box-shadow:0 40px 90px -24px rgba(70,35,35,.30),0 0 0 1px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.05);
+    display:flex;flex-direction:column;
+  }
+  @media (max-width:480px){
+    body{padding:0;background:#fff}
+    .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+  }
+
+  /* ───────── header ───────── */
+  .top{flex:none;padding:calc(14px + env(safe-area-inset-top)) 16px 11px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{width:32px;height:32px;display:grid;place-items:center;flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand-text b{font-size:17.5px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+  .brand-text span{font-size:11px;color:var(--sub);font-weight:600;margin-top:1px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .head-actions{display:flex;align-items:center;gap:6px;flex:none}
+  .role-chip{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transition:filter .15s}
+  .role-chip:active{filter:brightness(.96)}
+  .role-chip i{font-style:normal;font-size:12px;opacity:.55;margin-left:1px}
+  .icon-btn{width:36px;height:36px;border-radius:50%;background:#F5F2EE;font-size:17px;color:#666B74;display:grid;place-items:center;transition:background .15s;flex:none}
+  .icon-btn:active{background:#EEEBE5}
+  #refreshIcon{display:inline-block;line-height:1}
+  #refreshIcon.spin{animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sync-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+  .sync-dot.ok{background:#2FBE86}
+  .sync-dot.local{background:#B9BDC4}
+  .sync-dot.err{background:#E14964}
+  .sync-dot.wait{background:var(--amber)}
+
+  /* ───────── screen ───────── */
+  .screen{flex:1;overflow-y:auto;padding:2px 18px 30px;overscroll-behavior:contain;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .page-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:16px 2px 5px}
+  .page-desc{font-size:12.5px;color:var(--sub);line-height:1.55;margin:0 2px 14px}
+  .page-desc b{color:#5A5F68;font-weight:700}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,20,20,.03)}
+  .cal-card{padding:12px 10px 10px}
+  .guest-banner{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#FFF3F0,#FFF9EE);border:1px solid #FFE4DC;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+  .guest-banner b{font-size:14px;font-weight:800;display:block;letter-spacing:-.02em}
+  .guest-banner p{margin:3px 0 0;font-size:12px;color:var(--sub);line-height:1.45}
+  .ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;line-height:1}
+  .ava.big{width:56px;height:56px;font-size:28px}
+
+  .tip-card{display:flex;gap:9px;align-items:flex-start;background:#F7F5F2;border-radius:15px;padding:12px 14px;font-size:12.5px;color:#5E636C;line-height:1.55}
+  .tip-card b{color:var(--ink);font-weight:800}
+  .tip-emoji{font-size:15px;line-height:1.3}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .stat-row.four{grid-template-columns:repeat(4,1fr);gap:6px}
+  .stat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 6px 9px;text-align:center;display:flex;flex-direction:column;gap:1px}
+  .stat b{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .stat span{font-size:11px;color:var(--sub);font-weight:600}
+  .stat-row.four .stat{padding:9px 3px 8px;border-radius:14px}
+  .stat-row.four .stat b{font-size:18px}
+  .stat-row.four .stat span{font-size:10.5px;letter-spacing:-.03em}
+  .stat.s-open b{color:var(--green-ink)}
+  .stat.s-rest b{color:#6B7280}
+  .stat.s-conf b{color:var(--accent-ink)}
+  .stat.s-pend b{color:var(--amber-ink)}
+  .stat.s-done b{color:#3E7C63}
+
+  .alert-card{width:100%;display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,#FFF4E3,#FFF9EE);border:1px solid #F3D9A3;border-radius:18px;padding:12px 14px;margin-bottom:12px;text-align:left;transition:filter .15s}
+  .alert-card:active{filter:brightness(.97)}
+  .al-ico{font-size:20px;line-height:1}
+  .al-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .al-main b{font-size:14px;font-weight:800;color:#9A6205;letter-spacing:-.02em}
+  .al-main span{font-size:11.5px;color:#A87A2A;font-weight:600}
+  .al-go{font-size:12px;font-weight:800;color:#9A6205;white-space:nowrap}
+
+  /* ───────── calendar ───────── */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 10px}
+  .cal-title{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .nav-btn{width:32px;height:32px;border-radius:50%;background:#F4F1EC;display:grid;place-items:center;font-size:16px;line-height:1;color:#555;transition:background .15s}
+  .nav-btn:active{background:#ECE8E1}
+  .week-row{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+  .week-row span{text-align:center;font-size:11px;font-weight:700;color:#A0A4AC;padding:4px 0}
+  .week-row span.sun{color:#E07A8B}
+  .week-row span.sat{color:#5B8FD9}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-blank{height:50px}
+  .cal-cell{position:relative;height:50px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:#565B64;transition:transform .08s,background .15s,box-shadow .15s}
+  .cal-cell:not(:disabled):active{transform:scale(.94)}
+  .cal-cell:not(:disabled):hover{filter:brightness(.97)}
+  .cal-cell .d{font-size:14px;font-weight:700;line-height:1}
+  .cal-cell .mk{height:11px;display:flex;gap:3px;align-items:center;justify-content:center;line-height:1}
+  .cal-cell .moon{font-size:9px;line-height:1}
+  .cal-cell.is-open{background:var(--green-soft);color:var(--green-ink);font-weight:700}
+  .cal-cell.is-rest{background:var(--gray-soft);color:#8E949D}
+  .cal-cell.is-closed{color:#C6C9CF;font-weight:600}
+  .cal-cell.is-past{color:#CFD2D7}
+  .cal-cell.is-past.is-open{background:#F1F7F3;color:#9DB6A9}
+  .cal-cell.is-past.is-rest{background:#F7F7F8;color:#BCC0C6}
+  .cal-cell.is-past.is-rest .moon{opacity:.45}
+  .cal-cell.is-today{box-shadow:inset 0 0 0 1.6px var(--accent)}
+  .cal-cell.is-sel{box-shadow:inset 0 0 0 2px var(--ink)}
+  .cal-cell.is-today.is-sel{box-shadow:inset 0 0 0 1.6px var(--accent),inset 0 0 0 3.4px rgba(233,85,109,.28)}
+  .pips{display:inline-flex;gap:2px;align-items:center;line-height:1}
+  .pip{width:4px;height:4px;border-radius:50%;background:rgba(14,124,80,.20);display:inline-block}
+  .pip.on{background:#2FBE86}
+  .dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex:none}
+  .dot.open{background:#3BBE8A}
+  .dot.conf{background:var(--accent)}
+  .dot.pen{background:var(--amber)}
+  .dot.done{background:#7FC3A6}
+  .dot.none{background:transparent;box-shadow:inset 0 0 0 1.4px #CFD2D7}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 6px 4px;margin-top:8px;border-top:1px solid #F2EFEA;font-size:11px;font-weight:600;color:#838890}
+  .lg{display:inline-flex;align-items:center;gap:5px}
+  .moon-lg{font-size:10px;line-height:1}
+  .legend .dot{width:7px;height:7px}
+
+  /* ───────── host panel ───────── */
+  .host-panel{margin-top:2px;padding:15px 14px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+  .hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hp-date{display:flex;align-items:center;gap:6px}
+  .hp-date b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .hp-note{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+  .hp-note b{color:#5E636C}
+  .toggle-day{width:100%;height:46px;border-radius:14px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;margin:11px 0 2px;letter-spacing:-.02em;transition:filter .15s}
+  .toggle-day:active{filter:brightness(.96)}
+  .td-close{background:#EDEEF1;color:#4B5059}
+  .td-open{background:var(--green-soft);color:var(--green-ink)}
+
+  .slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 12px}
+  .slot-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:80px;padding:11px 11px 10px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .15s,background .15s,transform .08s}
+  .slot-card:not(:disabled):active{transform:scale(.97)}
+  .slot-card:disabled{cursor:default}
+  .sc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+  .sc-emoji{font-size:19px;line-height:1}
+  .sc-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+  .sc-time{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .sc-time b{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+  .sc-time span{font-size:12px;font-weight:700;color:var(--sub)}
+  .sc-guest{font-size:11px;font-weight:700;color:#8A8F98;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;font-size:10.5px;font-weight:800;font-style:normal;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+  .bdg-open{background:var(--green-soft);color:var(--green-ink)}
+  .bdg-picked{background:var(--green);color:#fff}
+  .bdg-personal{background:#E9EAED;color:#69707A}
+  .bdg-rest{background:#E9EAED;color:#878D96}
+  .bdg-pending{background:var(--amber-soft);color:var(--amber-ink)}
+  .bdg-confirmed{background:var(--accent);color:#fff}
+  .bdg-done{background:#E4F2EC;color:#3E7C63}
+  .slot-card.st-open{border-color:#BCE5D2;background:#FBFFFD}
+  .slot-card.st-open:not(:disabled):hover{border-color:#84D4B0;background:#F3FBF7}
+  .slot-card.st-open.on{border-color:var(--accent);background:var(--accent-soft)}
+  .slot-card.st-open.on .sc-time b{color:var(--accent-ink)}
+  .slot-card.st-open.on .sc-time span{color:var(--accent-ink)}
+  .slot-card.st-personal{background:#F6F4F1;border-color:transparent}
+  .slot-card.st-personal .sc-time b{color:#A2A7AE}
+  .slot-card.st-personal .sc-time span{color:#AEB2B9}
+  .slot-card.st-rest{background:#F6F4F1;border-color:transparent}
+  .slot-card.st-rest .sc-emoji{filter:grayscale(.5);opacity:.5}
+  .slot-card.st-rest .sc-time b{color:#B0B4BB}
+  .slot-card.st-rest .sc-time span{color:#B8BCC3}
+  .slot-card.st-pending{background:#FFF9EC;border-color:#F3D9A3}
+  .slot-card.st-pending .sc-time b{color:#9A6205}
+  .slot-card.st-pending .sc-time span{color:#A87A2A}
+  .slot-card.st-confirmed{background:#FFF1F4;border-color:#F5C2CD}
+  .slot-card.st-confirmed .sc-time b{color:var(--accent-ink)}
+  .slot-card.st-confirmed .sc-time span{color:#C46A7C}
+  .slot-card.st-done{background:#F3FAF6;border-color:#CFE7DA}
+  .slot-card.st-done .sc-time b{color:#3E7C63}
+  .slot-card.st-done .sc-time span{color:#6E9E89}
+  .mini-sw{position:relative;width:36px;height:22px;border-radius:11px;background:#D5D8DD;flex:none;transition:background .2s}
+  .mini-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.22);transition:left .2s}
+  .mini-sw.on{background:var(--green)}
+  .mini-sw.on::after{left:17px}
+  .rest-note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px dashed #E2DED7;font-size:12.5px;color:var(--sub);line-height:1.6;text-align:center}
+  .rest-note b{color:#5E636C}
+  .hint{font-size:12px;color:var(--sub);line-height:1.55;margin:8px 2px 0}
+  .hint b{color:#5E636C}
+
+  /* ───────── pills & cards ───────── */
+  .pill{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.25;white-space:nowrap;letter-spacing:-.01em}
+  .pill-conf{background:var(--accent-soft);color:var(--accent-ink)}
+  .pill-pend{background:var(--amber-soft);color:var(--amber-ink)}
+  .pill-done{background:#E4F2EC;color:#3E7C63}
+  .pill-open{background:var(--green-soft);color:var(--green-ink)}
+  .pill-rest{background:#ECEDEF;color:#6B7280}
+  .pill-today{background:#EEF2FF;color:#4B63D9}
+
+  .sec-title{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:18px 2px 8px}
+  .cnt{font-style:normal;font-size:11px;font-weight:800;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:2px 7px}
+  .cnt-soft{background:#F0F1F3;color:#5E636C}
+
+  .bk-card{display:flex;gap:10px;padding:14px 14px 12px;border-radius:18px;border:1px solid var(--line);background:#fff;margin-bottom:8px;box-shadow:0 1px 2px rgba(20,20,20,.03)}
+  .bk-card.is-done{background:#FBFAF8}
+  .bk-card.is-muted{background:#FBFAF8}
+  .bk-card.is-muted .bk-title{color:#8B9099}
+  .cbx{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+  .cbx:disabled{opacity:.3;cursor:default}
+  .bk-ico{width:20px;flex:none;display:grid;place-items:center;font-size:15px;line-height:1;margin-top:1px}
+  .bk-main{flex:1;min-width:0}
+  .bk-time{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700;color:#5A5F68}
+  .bk-date{font-weight:800;color:var(--ink)}
+  .bk-title{font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:5px;line-height:1.35}
+  .is-done .bk-title{text-decoration:line-through;color:#8B9099}
+  .is-done .bk-line,.is-done .bk-memo{opacity:.65}
+  .bk-line{font-size:12.5px;color:#6A6F78;margin-top:4px;line-height:1.45}
+  .bk-memo{margin-top:8px;font-size:12.5px;color:#5E636C;background:#F8F6F3;border-radius:10px;padding:8px 10px;line-height:1.5}
+  .bk-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .btn-ghost{padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:#F4F2EE;color:#555B64;transition:filter .15s}
+  .btn-ghost:active{filter:brightness(.95)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-danger-soft{background:#FDECEC;color:#BE4A4A}
+
+  .empty{padding:22px 14px;text-align:center;font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:18px;border:1px dashed #E2DED7;line-height:1.65}
+  .empty .big{display:block;font-size:24px;margin-bottom:6px;line-height:1.2}
+  .empty b{color:#5E636C}
+  .empty.small{padding:14px;margin:12px 0}
+
+  /* ───────── share tab ───────── */
+  .connect-card{display:flex;align-items:center;gap:14px;padding:17px 16px}
+  .cc-main{flex:1;min-width:0}
+  .cc-main b{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:-.02em}
+  .cc-main p{margin:4px 0 10px;font-size:12.5px;color:var(--sub);line-height:1.45}
+  .card-title{font-size:14px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .linkbox{display:flex;align-items:center;gap:8px;background:#F7F5F2;border-radius:13px;padding:8px 8px 8px 13px;font-size:12.5px;color:#5A5F68}
+  .linkbox span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  .btn-copy{flex:none;background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:700}
+  .btn-soft{width:100%;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .btn-soft:active{filter:brightness(.97)}
+  .sync-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .sync-when{font-size:12px;color:var(--sub);font-weight:600}
+  .danger-zone{margin-top:22px;text-align:center}
+  .btn-reset{width:100%;height:46px;border-radius:14px;background:#FBF0F0;color:#B44848;font-weight:700;font-size:13.5px}
+  .danger-zone .hint{margin-top:8px}
+
+  /* ───────── tab bar ───────── */
+  .tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-top:1px solid var(--line);background:rgba(255,255,255,.97);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+  .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:14px;font-size:11px;font-weight:700;color:#9A9FA8;letter-spacing:-.02em;transition:background .18s,color .18s}
+  .tab .ti{font-size:19px;line-height:1;filter:grayscale(1) opacity(.55);transition:filter .18s,transform .18s}
+  .tab.on{color:var(--accent-ink);background:var(--accent-soft)}
+  .tab.on .ti{filter:none;transform:translateY(-1px)}
+  .tab-badge{position:absolute;top:3px;right:calc(50% - 27px);min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;font-style:normal;display:grid;place-items:center;padding:0 4px;line-height:1}
+
+  /* ───────── bottom sheet ───────── */
+  .sheet-wrap{position:absolute;inset:0;z-index:30;pointer-events:none}
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(25,18,20,.40);opacity:0;transition:opacity .25s}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-height:88%;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.16);scrollbar-width:none}
+  .sheet::-webkit-scrollbar{display:none}
+  .sheet-wrap.open{pointer-events:auto}
+  .sheet-wrap.open .sheet-backdrop{opacity:1}
+  .sheet-wrap.open .sheet{transform:none}
+  .grabber{width:40px;height:4px;border-radius:2px;background:#E3E0DB;margin:4px auto 12px}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sheet-date{font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .sheet-sub{font-size:12.5px;color:var(--sub);margin-top:3px}
+  .sheet-close{width:34px;height:34px;border-radius:50%;background:#F4F1EC;color:#666;font-size:13px;flex:none;display:grid;place-items:center}
+  .sheet .slot-grid{margin-top:14px}
+  .sheet .legend{margin-bottom:12px;font-size:10.5px;gap:5px 9px;padding-top:9px;padding-bottom:2px}
+  .sheet .legend .bdg{padding:2px 6px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:700;color:#666C75;margin:0 0 6px 2px}
+  .field label small{font-weight:600;color:#A7ABB3}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;background:#FAF9F7;color:var(--ink);outline:none;transition:border-color .15s,background .15s;letter-spacing:-.01em}
+  .field input:focus,.field textarea:focus{border-color:var(--accent);background:#fff}
+  .field input::placeholder,.field textarea::placeholder{color:#B0B4BB}
+  .field textarea{min-height:66px;resize:none;line-height:1.5;display:block}
+  .btn-primary{width:100%;height:52px;border-radius:16px;background:linear-gradient(135deg,#F2687E,#E14964);color:#fff;font-weight:800;font-size:16px;letter-spacing:-.01em;box-shadow:0 10px 22px -8px rgba(225,73,100,.55);margin-top:4px;transition:filter .15s}
+  .btn-primary:active{filter:brightness(.96)}
+  .btn-primary:disabled{background:#EBE8E4;color:#A8ACB3;box-shadow:none;cursor:default}
+  .sheet-foot{font-size:11.5px;color:#A0A4AC;text-align:center;margin:10px 0 0;line-height:1.45}
+
+  /* ───────── modal & toast ───────── */
+  .modal-wrap{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:26px;background:rgba(25,18,20,.44)}
+  .modal-wrap.open{display:flex}
+  .modal{width:100%;max-width:318px;background:#fff;border-radius:24px;padding:22px 20px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .modal p{margin:0 0 16px;font-size:13px;color:var(--sub);line-height:1.6;white-space:pre-line}
+  .modal .row{display:flex;gap:8px}
+  .modal .row button{flex:1;height:46px;border-radius:14px;font-weight:700;font-size:14px}
+  .m-cancel{background:#F3F1ED;color:#555B64}
+  .m-ok{background:var(--accent);color:#fff}
+  .m-danger{background:#D9534F;color:#fff}
+  .role-opt{width:100%;display:flex;align-items:center;gap:8px;padding:14px 14px;border-radius:14px;background:#F8F6F3;border:1.5px solid var(--line);font-size:15px;font-weight:800;margin-bottom:8px;text-align:left;color:var(--ink)}
+  .role-opt span{font-size:11px;font-weight:600;color:var(--sub);margin-left:auto;text-align:right;line-height:1.3}
+  .role-opt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+  .role-opt.on span{color:var(--accent-ink)}
+  .role-modal .m-cancel{width:100%;height:46px;border-radius:14px;font-weight:700;font-size:14px;margin-top:4px}
+  .toast{position:absolute;left:50%;bottom:98px;transform:translate(-50%,14px);background:rgba(32,30,34,.93);color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:14px;opacity:0;transition:opacity .22s,transform .22s;z-index:50;pointer-events:none;max-width:calc(100% - 36px);text-align:center;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ───────── role gate ───────── */
+  .gate{display:flex;flex-direction:column;align-items:center;padding:36px 4px 24px;text-align:center}
+  .gate-logo{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#F2687E,#E14964);box-shadow:0 16px 30px -12px rgba(225,73,100,.55);margin-bottom:16px}
+  .gate-title{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0 0 6px}
+  .gate-sub{font-size:13px;color:var(--sub);line-height:1.6;margin:0 0 24px}
+  .role-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(20,20,20,.03);transition:transform .08s,border-color .15s}
+  .role-card:active{transform:scale(.98)}
+  .role-card .role-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .role-main b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .role-main span{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .role-card i{font-style:normal;font-size:20px;color:#B4B8BF}
+  .gate-foot{font-size:12px;color:#9A9FA8;line-height:1.6;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#lg1)"/>
+            <path d="M16 24.2c-.4 0-.8-.15-1.1-.4-1.9-1.5-6.4-4.2-6.4-8.4 0-2.3 1.75-4.1 4-4.1 1.4 0 2.7.72 3.5 1.86.8-1.14 2.1-1.86 3.5-1.86 2.25 0 4 1.8 4 4.1 0 4.2-4.5 6.9-6.4 8.4-.3.25-.7.4-1.1.4Z" fill="#fff"/>
+            <defs><linearGradient id="lg1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#F26E83"/><stop offset="1" stop-color="#E14964"/></linearGradient></defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <b>하나랑약속잡기</b>
+          <span id="syncText"><i class="sync-dot local"></i>이 기기에만 저장</span>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="role-chip" id="roleBtn" hidden aria-label="역할 바꾸기"><span id="roleChipAva">🙋</span><span id="roleChipName">하나</span><i>⇄</i></button>
+        <button type="button" class="icon-btn" id="refreshBtn" aria-label="새로고침" title="새로고침"><span id="refreshIcon">↻</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="screen" id="screen"></main>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="메인 탭"></nav>
+
+  <div class="sheet-wrap" id="sheetWrap">
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="약속 신청"></div>
+  </div>
+
+  <div class="modal-wrap" id="modalWrap">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <div class="row">
+        <button id="modalCancel" class="m-cancel" type="button"></button>
+        <button id="modalOk" class="m-ok" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="roleWrap">
+    <div class="modal role-modal" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
+      <h3 id="roleModalTitle">누구 화면으로 볼까요?</h3>
+      <p>각자 자기 폰에서 자기 역할로 열어요.<br>언제든 여기서 바꿀 수 있어요.</p>
+      <button type="button" class="role-opt" data-role="hana">🙋 하나 <span>가능한 날 체크 · 신청 수락</span></button>
+      <button type="button" class="role-opt" data-role="seokhoon">🙇 석훈 <span>열린 날에 약속 신청</span></button>
+      <button type="button" class="m-cancel" data-role-close>닫기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ════════════════════════════════════════════════════════════════
+     하나랑약속잡기 · Supabase 설정
+     ────────────────────────────────────────────────────────────────
+     아래 두 값을 채우면 Supabase(실시간 DB)와 자동으로 동기화돼요.
+     비워 두면 이 브라우저(localStorage)에만 저장하는 '로컬 체험 모드'로 동작해요.
+
+       · SQL Editor 에 schema.sql 내용을 붙여넣고 Run 해 두면 바로 동기화돼요.
+       · 키는 공개용(publishable / anon) 키만 여기에 둡니다. service_role·secret 키는 절대 넣지 마세요.
+     ════════════════════════════════════════════════════════════════ */
+  const SUPABASE_URL = 'https://pqnhomlfxdioazyypuhs.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_h28j-cZMSMUAE9RsiTaTTA_d_sh35SP';
+  const POLL_MS = 6000;             // Supabase 모드에서 새 내용이 있는지 확인하는 주기(ms)
+
+  const REMOTE = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+  const SB_URL = String(SUPABASE_URL || '').replace(/\/+$/, '');
+  // JWT 형식(anon legacy key: eyJ...)일 때만 Authorization: Bearer 를 붙인다.
+  // 새 Publishable key(sb_publishable_...)는 JWT가 아니라서 apikey 헤더만 보내야 한다.
+  const SB_KEY_IS_JWT = /^eyJ[\w-]*\.[\w-]+\.[\w-]+$/.test(String(SUPABASE_ANON_KEY || ''));
+  const LS_DATA = 'hana_promise_v1';
+  const LS_ROLE = 'hana_promise_role';
+
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const SLOTS = [
+    { id: 'morning',   time: '11:00', name: '브런치', emoji: '🥐' },
+    { id: 'lunch',     time: '12:00', name: '점심',   emoji: '🍜' },
+    { id: 'afternoon', time: '15:00', name: '카페',   emoji: '☕' },
+    { id: 'evening',   time: '19:00', name: '저녁',   emoji: '🍷' }
+  ];
+  const SLOT_IDS = SLOTS.map(function(s){ return s.id; });
+
+  const ROLES = {
+    hana:     { key: 'hana',     name: '하나', emoji: '🙋', bg: '#FFE4EA', line: '가능한 날 체크 · 신청 수락' },
+    seokhoon: { key: 'seokhoon', name: '석훈', emoji: '🙇', bg: '#DDF1EA', line: '열린 날에 약속 신청' }
+  };
+
+  const TABS = {
+    hana: [
+      { n: 1, icon: '🗓️', label: '가능한 날' },
+      { n: 2, icon: '💌', label: '받은 신청' },
+      { n: 3, icon: '✅', label: '약속 캘린더' },
+      { n: 4, icon: '🔗', label: '공유' }
+    ],
+    seokhoon: [
+      { n: 1, icon: '🗓️', label: '약속 잡기' },
+      { n: 2, icon: '💌', label: '보낸 신청' },
+      { n: 3, icon: '✅', label: '내 캘린더' },
+      { n: 4, icon: '🔗', label: '공유' }
+    ]
+  };
+
+  /* ══════════ 날짜 유틸 ══════════ */
+  const NOW = new Date();
+  const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+
+  function ymd(d){
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseYmd(s){
+    const p = String(s).split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  const TODAY_STR = ymd(TODAY);
+
+  function fmtMD(s){
+    const d = parseYmd(s);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  }
+  function hhmmss(d){
+    return [d.getHours(), d.getMinutes(), d.getSeconds()].map(function(x){ return String(x).padStart(2, '0'); }).join(':');
+  }
+
+  /* ══════════ 공통 유틸 ══════════ */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function newId(){ return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function slotOf(id){
+    for(let i = 0; i < SLOTS.length; i++){ if(SLOTS[i].id === id) return SLOTS[i]; }
+    return { id: id, time: '', name: '약속', emoji: '📌' };
+  }
+  function slotIdx(id){
+    for(let i = 0; i < SLOTS.length; i++){ if(SLOTS[i].id === id) return i; }
+    return 99;
+  }
+  function normSlots(s){
+    const o = {};
+    SLOT_IDS.forEach(function(id){ o[id] = !!(s && s[id]); });
+    return o;
+  }
+  function allOn(){
+    const o = {};
+    SLOT_IDS.forEach(function(id){ o[id] = true; });
+    return o;
+  }
+  function defaultOpenSlots(){ return normSlots({ lunch: true, afternoon: true, evening: true }); }
+  function slotsFrom(ids){
+    const o = {};
+    SLOT_IDS.forEach(function(id){ o[id] = ids.indexOf(id) >= 0; });
+    return o;
+  }
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
+  function lsDel(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
+
+  /* ══════════ 상태 ══════════ */
+  let state = { availability: {}, appointments: [] };
+  let ui = { role: null, tab: 1, months: {}, sel: {}, sheet: null, modalCb: null, lastSync: null, syncError: false, errNotified: false };
+
+  let syncing = false;
+  let remoteInitDone = false;
+  let lastWriteAt = 0;
+  let lastSig = '';
+
+  function persist(){ lsSet(LS_DATA, JSON.stringify(state)); }
+
+  function sanitizeState(s){
+    if(!s || typeof s !== 'object') return null;
+    const av = {};
+    const srcAv = (s.availability && typeof s.availability === 'object') ? s.availability : {};
+    Object.keys(srcAv).forEach(function(k){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      av[k] = { open: !!(srcAv[k] && srcAv[k].open), slots: normSlots(srcAv[k] && srcAv[k].slots) };
+    });
+    const ap = [];
+    (Array.isArray(s.appointments) ? s.appointments : []).forEach(function(a){
+      if(!a || !a.date || !a.slotId) return;
+      const stt = ['pending', 'accepted', 'passed', 'cancelled'].indexOf(a.status) >= 0 ? a.status : 'pending';
+      ap.push({
+        id: String(a.id || newId()),
+        date: String(a.date),
+        slotId: String(a.slotId),
+        place: String(a.place || ''),
+        memo: String(a.memo || ''),
+        status: stt,
+        done: !!a.done,
+        createdAt: a.createdAt || new Date().toISOString(),
+        respondedAt: a.respondedAt || null
+      });
+    });
+    return { availability: av, appointments: ap };
+  }
+
+  function localLoad(){
+    const raw = lsGet(LS_DATA);
+    if(!raw) return null;
+    try { return sanitizeState(JSON.parse(raw)); } catch(e){ return null; }
+  }
+
+  /* 로컬 체험 모드의 샘플 데이터 (Supabase를 연결하면 쓰이지 않아요) */
+  function demoSeed(){
+    const av = {};
+    function put(delta, open, ids){
+      av[ymd(addDays(TODAY, delta))] = { open: open, slots: open ? slotsFrom(ids || []) : defaultOpenSlots() };
+    }
+    put(0,  false);
+    put(1,  true,  ['lunch', 'evening']);
+    put(2,  false);
+    put(3,  true,  ['afternoon']);
+    put(4,  false);
+    put(5,  true,  ['lunch', 'afternoon', 'evening']);
+    put(6,  true,  ['lunch']);
+    put(7,  false);
+    put(8,  true,  ['lunch', 'afternoon']);
+    put(10, true,  ['evening']);
+    put(12, true,  ['lunch', 'afternoon', 'evening']);
+    put(13, false);
+
+    const now = Date.now();
+    const appts = [
+      { id: 'demo-done', date: ymd(addDays(TODAY, -5)), slotId: 'evening', place: '을지로 노가리 골목', memo: '퇴근하고 오랜만에 한잔 어때요? 🍺', status: 'accepted', done: true, createdAt: new Date(now - 9 * 86400000).toISOString(), respondedAt: new Date(now - 8.5 * 86400000).toISOString() },
+      { id: 'demo-pending', date: ymd(addDays(TODAY, 3)), slotId: 'afternoon', place: '성수 카페 어니언', memo: '오후에 커피 한 잔 어때요? ☕', status: 'pending', done: false, createdAt: new Date(now - 2 * 3600000).toISOString(), respondedAt: null },
+      { id: 'demo-accepted', date: ymd(addDays(TODAY, 5)), slotId: 'evening', place: '성수 골목 이자카야', memo: '퇴근하고 저녁 먹어요 🍢', status: 'accepted', done: false, createdAt: new Date(now - 26 * 3600000).toISOString(), respondedAt: new Date(now - 20 * 3600000).toISOString() }
+    ];
+    return { availability: av, appointments: appts };
+  }
+
+  function initState(){
+    const cached = localLoad();
+    if(REMOTE){
+      state = cached || { availability: {}, appointments: [] };
+    } else if(cached){
+      state = cached;
+    } else {
+      state = demoSeed();
+      persist();
+    }
+  }
+
+  /* ══════════ Supabase REST (PostgREST) ══════════ */
+  function sbHeaders(prefer){
+    const h = {
+      'apikey': SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    };
+    if(SB_KEY_IS_JWT) h['Authorization'] = 'Bearer ' + SUPABASE_ANON_KEY;
+    if(prefer) h['Prefer'] = prefer;
+    return h;
+  }
+
+  async function sb(method, path, body, prefer){
+    const res = await fetch(SB_URL + path, {
+      method: method,
+      headers: sbHeaders(prefer),
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+    if(!res.ok){
+      let detail = '';
+      try { detail = await res.text(); } catch(e){}
+      const err = new Error('Supabase ' + res.status + ' ' + String(detail).slice(0, 300));
+      err.status = res.status;
+      throw err;
+    }
+    if(res.status === 204) return null;
+    const text = await res.text();
+    if(!text) return null;
+    try { return JSON.parse(text); } catch(e){ return null; }
+  }
+
+  function dbToAppt(r){
+    return {
+      id: String(r.id),
+      date: String(r.date).slice(0, 10),
+      slotId: String(r.slot_id),
+      place: String(r.place || ''),
+      memo: String(r.memo || ''),
+      status: r.status,
+      done: !!r.done,
+      createdAt: r.created_at || new Date().toISOString(),
+      respondedAt: r.responded_at || null
+    };
+  }
+
+  async function remoteFetchAll(){
+    const results = await Promise.all([
+      sb('GET', '/rest/v1/hana_availability?select=date,is_open,slots'),
+      sb('GET', '/rest/v1/hana_appointments?select=id,date,slot_id,place,memo,status,done,created_at,responded_at&order=created_at.asc')
+    ]);
+    const av = {};
+    const ap = [];
+    (results[0] || []).forEach(function(r){
+      if(r && r.date) av[String(r.date).slice(0, 10)] = { open: !!r.is_open, slots: normSlots(r.slots) };
+    });
+    (results[1] || []).forEach(function(r){
+      if(r && r.id) ap.push(dbToAppt(r));
+    });
+    return { availability: av, appointments: ap };
+  }
+
+  async function remoteUpsertAvail(date, entry){
+    await sb('POST', '/rest/v1/hana_availability?on_conflict=date',
+      [ { date: date, is_open: !!entry.open, slots: normSlots(entry.slots), updated_at: new Date().toISOString() } ],
+      'resolution=merge-duplicates,return=minimal');
+  }
+
+  async function remoteInsertAppt(draft){
+    const rows = await sb('POST', '/rest/v1/hana_appointments',
+      [ { date: draft.date, slot_id: draft.slotId, place: draft.place, memo: draft.memo, status: 'pending', done: false } ],
+      'return=representation');
+    if(!rows || !rows[0]) throw new Error('빈 응답');
+    return dbToAppt(rows[0]);
+  }
+
+  async function remotePatchAppt(id, patch){
+    const body = {};
+    if(patch.status !== undefined) body.status = patch.status;
+    if(patch.done !== undefined) body.done = patch.done;
+    if(patch.responded_at !== undefined) body.responded_at = patch.responded_at;
+    await sb('PATCH', '/rest/v1/hana_appointments?id=eq.' + encodeURIComponent(id), body, 'return=minimal');
+  }
+
+  /* ══════════ 파생 데이터 ══════════ */
+  function sortAppt(a, b){
+    if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return slotIdx(a.slotId) - slotIdx(b.slotId);
+  }
+  function pendingAppts(){
+    return state.appointments.filter(function(a){ return a.status === 'pending'; }).sort(sortAppt);
+  }
+  function acceptedAppts(){
+    return state.appointments.filter(function(a){ return a.status === 'accepted'; }).sort(sortAppt);
+  }
+  function passedAppts(){
+    return state.appointments.filter(function(a){ return a.status === 'passed'; }).sort(function(a, b){
+      return String(b.respondedAt || b.createdAt || '').localeCompare(String(a.respondedAt || a.createdAt || ''));
+    });
+  }
+  function findAppt(id){
+    for(let i = 0; i < state.appointments.length; i++){ if(state.appointments[i].id === id) return state.appointments[i]; }
+    return null;
+  }
+  function apptTitle(a, role){
+    const s = slotOf(a.slotId);
+    return (role === 'hana' ? '석훈이' : '하나') + '와 ' + s.name + ' 약속';
+  }
+  function monthStats(md){
+    let open = 0, rest = 0;
+    Object.keys(state.availability).forEach(function(k){
+      const d = parseYmd(k);
+      if(d.getFullYear() === md.y && d.getMonth() === md.m){
+        if(state.availability[k].open) open++; else rest++;
+      }
+    });
+    let confirmed = 0, pending = 0, done = 0;
+    state.appointments.forEach(function(a){
+      if(a.status === 'accepted'){ if(a.done) done++; else confirmed++; }
+      else if(a.status === 'pending') pending++;
+    });
+    return { open: open, rest: rest, confirmed: confirmed, pending: pending, done: done };
+  }
+
+  /* ══════════ 역할 · 링크 ══════════ */
+  function baseUrl(){ return String(window.location.href).split('?')[0].split('#')[0]; }
+  function shareUrl(role){ return baseUrl() + '?user=' + role; }
+  function roleFromUrl(){
+    try {
+      const p = new URLSearchParams(window.location.search).get('user');
+      if(p === 'hana' || p === 'seokhoon') return p;
+    } catch(e){}
+    return null;
+  }
+  function loadRole(){
+    const u = roleFromUrl();
+    if(u){ lsSet(LS_ROLE, u); return u; }
+    const s = lsGet(LS_ROLE);
+    return (s === 'hana' || s === 'seokhoon') ? s : null;
+  }
+  function writeRoleToUrl(role){
+    try {
+      const next = shareUrl(role);
+      if(String(window.location.href).split('#')[0] !== next){
+        window.history.replaceState(null, '', next);
+      }
+    } catch(e){}
+  }
+  function chooseRole(role){
+    const changed = ui.role !== role && !!ui.role;
+    ui.role = role;
+    lsSet(LS_ROLE, role);
+    writeRoleToUrl(role);
+    ui.tab = 1; ui.months = {}; ui.sel = {}; ui.sheet = null;
+    sheetWrap.classList.remove('open');
+    roleWrap.classList.remove('open');
+    render(false);
+    if(changed) toast(role === 'hana' ? '🙋 하나 화면으로 바꿨어요' : '🙇 석훈 화면으로 바꿨어요');
+  }
+
+  /* ══════════ 달 · 선택 날짜 ══════════ */
+  function monthOf(key){
+    if(!ui.months[key]) ui.months[key] = { y: TODAY.getFullYear(), m: TODAY.getMonth() };
+    return ui.months[key];
+  }
+  function getSel(key){
+    if(!ui.sel[key]){
+      if(key.indexOf('cal') === 0){
+        const up = state.appointments.filter(function(a){ return a.status === 'accepted' && !a.done && a.date >= TODAY_STR; }).sort(sortAppt);
+        let pick = up.length ? up[0].date : TODAY_STR;
+        if(!up.length){
+          const dn = state.appointments.filter(function(a){ return a.status === 'accepted' && a.done; }).sort(function(a, b){ return b.date.localeCompare(a.date); });
+          if(dn.length && dn[0].date <= TODAY_STR) pick = dn[0].date;
+        }
+        ui.sel[key] = pick;
+        if(!ui.months[key]){
+          const pd = parseYmd(pick);
+          ui.months[key] = { y: pd.getFullYear(), m: pd.getMonth() };
+        }
+      } else {
+        ui.sel[key] = TODAY_STR;
+      }
+    }
+    return ui.sel[key];
+  }
+  function monthKeyForTab(){
+    if(ui.tab === 1) return ui.role === 'hana' ? 'h1' : 'g1';
+    if(ui.tab === 3) return 'cal' + ui.role;
+    return null;
+  }
+  function selKeyForTab(){
+    if(ui.tab === 1) return ui.role === 'hana' ? 'h1' : null;
+    if(ui.tab === 3) return 'cal' + ui.role;
+    return null;
+  }
+
+  /* ══════════ 달력 HTML ══════════ */
+  function calendarHTML(y, m, kind){
+    const first = new Date(y, m, 1);
+    const startWd = first.getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    let selDate = null;
+    if(kind === 'host') selDate = getSel('h1');
+    else if(kind === 'cal') selDate = getSel('cal' + ui.role);
+
+    let cells = '';
+    for(let i = 0; i < startWd; i++) cells += '<span class="cal-blank"></span>';
+
+    for(let day = 1; day <= daysInMonth; day++){
+      const dt = new Date(y, m, day);
+      const k = ymd(dt);
+      const e = state.availability[k];
+      const isOpen = !!(e && e.open);
+      const isRest = !!(e && !e.open);
+      const isPast = k < TODAY_STR;
+      const isToday = k === TODAY_STR;
+      const bks = state.appointments.filter(function(a){ return a.date === k && a.status !== 'cancelled'; });
+      const hasConf = bks.some(function(a){ return a.status === 'accepted' && !a.done; });
+      const hasPend = bks.some(function(a){ return a.status === 'pending'; });
+      const hasDone = bks.some(function(a){ return a.status === 'accepted' && a.done; });
+
+      const cls = ['cal-cell'];
+      let act = '';
+      let disabled = false;
+
+      if(kind === 'guest'){
+        act = 'open-sheet';
+        if(isPast){ cls.push('is-past', 'is-closed'); disabled = true; }
+        else if(isOpen) cls.push('is-open');
+        else if(isRest) cls.push('is-rest');
+        else { cls.push('is-closed'); disabled = true; }
+      } else if(kind === 'host'){
+        act = 'pick-host-date';
+        if(isOpen) cls.push('is-open');
+        else if(isRest) cls.push('is-rest');
+        else cls.push('is-closed');
+        if(isPast) cls.push('is-past');
+      } else {
+        act = 'pick-cal-date';
+        if(isOpen) cls.push('is-open');
+        else if(isRest) cls.push('is-rest');
+        else cls.push('is-closed');
+        if(isPast) cls.push('is-past');
+      }
+      if(isToday) cls.push('is-today');
+      if(selDate === k) cls.push('is-sel');
+
+      let mk = '';
+      if(kind === 'cal'){
+        const dots = (hasConf ? '<i class="dot conf"></i>' : '') + (hasPend ? '<i class="dot pen"></i>' : '') + (hasDone ? '<i class="dot done"></i>' : '');
+        mk = '<span class="mk">' + dots + '</span>';
+      } else {
+        let base = '';
+        if(isRest){
+          base = '<span class="moon">🌙</span>';
+        } else if(isOpen){
+          base = '<span class="pips">' + SLOTS.map(function(s){
+            return '<i class="pip' + (e.slots && e.slots[s.id] ? ' on' : '') + '"></i>';
+          }).join('') + '</span>';
+        }
+        const dots = (hasConf ? '<i class="dot conf"></i>' : '') + (hasPend ? '<i class="dot pen"></i>' : '') + ((kind === 'host' && hasDone) ? '<i class="dot done"></i>' : '');
+        mk = '<span class="mk">' + base + dots + '</span>';
+      }
+
+      const openCount = isOpen ? SLOT_IDS.filter(function(id){ return e.slots[id]; }).length : 0;
+      const aria = (m + 1) + '월 ' + day + '일 ' + WD[dt.getDay()] + '요일' +
+        (isOpen ? (' 열림, 시간대 ' + openCount + '개') : (isRest ? ' 쉬는 날' : '')) +
+        (hasConf ? ' 약속 확정' : '') + (hasPend ? ' 승인 대기' : '') + (hasDone ? ' 완료' : '') + (isToday ? ' 오늘' : '');
+
+      cells += '<button type="button" class="' + cls.join(' ') + '" data-act="' + act + '" data-date="' + k + '"' +
+        (disabled ? ' disabled' : '') + ' aria-label="' + esc(aria) + '">' +
+        '<span class="d">' + day + '</span>' + mk + '</button>';
+    }
+    const tail = (7 - ((startWd + daysInMonth) % 7)) % 7;
+    for(let i = 0; i < tail; i++) cells += '<span class="cal-blank"></span>';
+
+    return '<div class="cal-head">' +
+      '<button type="button" class="nav-btn" data-act="prev-month" aria-label="이전 달">‹</button>' +
+      '<div class="cal-title">' + y + '년 ' + (m + 1) + '월</div>' +
+      '<button type="button" class="nav-btn" data-act="next-month" aria-label="다음 달">›</button>' +
+    '</div>' +
+    '<div class="week-row">' + WD.map(function(w, i){
+      return '<span class="' + (i === 0 ? 'sun' : (i === 6 ? 'sat' : '')) + '">' + w + '</span>';
+    }).join('') + '</div>' +
+    '<div class="cal-grid">' + cells + '</div>';
+  }
+
+  /* ══════════ 하나: 가능한 날 탭 ══════════ */
+  function hostSlotState(e, s, bks){
+    const bk = bks.filter(function(a){ return a.slotId === s.id && (a.status === 'pending' || a.status === 'accepted'); })[0];
+    if(bk){
+      if(bk.status === 'accepted'){
+        return { st: bk.done ? 'done' : 'confirmed', badge: bk.done ? '완료' : '약속 확정', dis: true, on: true, guest: '석훈' };
+      }
+      return { st: 'pending', badge: '승인 대기', dis: true, on: true, guest: '석훈' };
+    }
+    const isOpen = !!(e && e.open);
+    if(isOpen && e.slots && e.slots[s.id]) return { st: 'open', badge: '열림', dis: false, on: true, guest: '' };
+    return { st: 'personal', badge: '닫힘', dis: false, on: false, guest: '' };
+  }
+
+  function hostPanelHTML(selDate){
+    const e = state.availability[selDate];
+    const isOpen = !!(e && e.open);
+    const isRest = !!(e && !e.open);
+    const isPast = selDate < TODAY_STR;
+    const isToday = selDate === TODAY_STR;
+    const bks = state.appointments.filter(function(a){ return a.date === selDate && a.status !== 'cancelled'; });
+    const statusPill = isOpen
+      ? '<span class="pill pill-open">☀️ 열려 있음</span>'
+      : (isRest ? '<span class="pill pill-rest">🌙 쉬는 날</span>' : '<span class="pill pill-rest">아직 안 정함</span>');
+
+    if(isPast){
+      return '<div class="host-panel" id="hostPanel">' +
+        '<div class="hp-head"><div class="hp-date"><b>' + fmtMD(selDate) + '</b></div>' + statusPill + '</div>' +
+        '<p class="hint">지난 날짜는 바꿀 수 없어요.' + (bks.length ? ' 이 날의 약속은 <b>약속 캘린더</b> 탭에서 볼 수 있어요.' : '') + '</p>' +
+      '</div>';
+    }
+
+    const confCount = bks.filter(function(a){ return a.status === 'accepted' && !a.done; }).length;
+    const grid = SLOTS.map(function(s){
+      const stt = hostSlotState(e, s, bks);
+      const right = stt.dis
+        ? (stt.guest ? '<span class="sc-guest">' + esc(stt.guest) + '</span>' : '')
+        : '<span class="mini-sw ' + (stt.on ? 'on' : '') + '"></span>';
+      return '<button type="button" class="slot-card host st-' + stt.st + '" data-act="toggle-slot" data-slot="' + s.id + '"' +
+        (stt.dis ? ' disabled' : '') + ' aria-pressed="' + (stt.on ? 'true' : 'false') + '" ' +
+        'aria-label="' + s.time + ' ' + s.name + ' · ' + stt.badge + '">' +
+        '<span class="sc-top"><span class="sc-emoji">' + s.emoji + '</span><span class="bdg bdg-' + stt.st + '">' + stt.badge + '</span></span>' +
+        '<span class="sc-bottom"><span class="sc-time"><b>' + s.time + '</b><span>' + s.name + '</span></span>' + right + '</span>' +
+      '</button>';
+    }).join('');
+
+    let hint = '';
+    if(isOpen){
+      hint = '카드를 누르면 그 시간대를 <b>열림</b> ↔ <b>닫힘</b>으로 바꿔요. 신청이 들어오면 <b>승인 대기</b>로 표시돼요.';
+    } else if(isRest){
+      hint = '쉬는 날이에요. <b>이날 열어두기</b>를 누르면 시간대를 골라 받을 수 있어요.';
+    } else {
+      hint = '아직 안 정한 날이에요. <b>이날 열어두기</b>를 누르면 점심·카페·저녁이 기본으로 열려요.';
+    }
+
+    return '<div class="host-panel" id="hostPanel">' +
+      '<div class="hp-head">' +
+        '<div class="hp-date"><b>' + fmtMD(selDate) + '</b>' + (isToday ? '<span class="pill pill-today">오늘</span>' : '') + '</div>' +
+        statusPill +
+      '</div>' +
+      (confCount ? '<p class="hp-note">이 날 확정 약속 <b>' + confCount + '건</b>이 있어요. 날을 닫아도 이미 잡힌 약속은 그대로 남아요.</p>' : '') +
+      '<button type="button" class="toggle-day ' + (isOpen ? 'td-close' : 'td-open') + '" data-act="toggle-day">' +
+        (isOpen ? '🌙 이날 쉬는 날로 닫기' : '☀️ 이날 열어두기') +
+      '</button>' +
+      (isOpen ? '<div class="slot-grid">' + grid + '</div>' : '') +
+      '<p class="hint" style="margin-top:' + (isOpen ? '0' : '10px') + '">' + hint + '</p>' +
+    '</div>';
+  }
+
+  function renderHanaDays(){
+    const md = monthOf('h1');
+    const st = monthStats(md);
+    const sel = getSel('h1');
+    const pend = pendingAppts();
+    return '<h1 class="page-title">가능한 날 체크</h1>' +
+      '<p class="page-desc">터치 한 번으로 열고 닫아요. <b>열어둔 날·시간대</b>에만 석훈이가 약속을 신청할 수 있어요.</p>' +
+      '<div class="stat-row four">' +
+        '<div class="stat s-open"><b>' + st.open + '</b><span>열린 날</span></div>' +
+        '<div class="stat s-rest"><b>' + st.rest + '</b><span>쉬는 날</span></div>' +
+        '<div class="stat s-pend"><b>' + st.pending + '</b><span>받은 신청</span></div>' +
+        '<div class="stat s-conf"><b>' + st.confirmed + '</b><span>확정 약속</span></div>' +
+      '</div>' +
+      (pend.length
+        ? '<button type="button" class="alert-card" data-act="goto-tab" data-tab="2">' +
+            '<span class="al-ico">💌</span>' +
+            '<span class="al-main"><b>석훈이의 약속 신청 ' + pend.length + '건</b><span>눌러서 확인하고 수락·패스해요</span></span>' +
+            '<span class="al-go">보기 ›</span>' +
+          '</button>'
+        : '') +
+      '<div class="card cal-card">' + calendarHTML(md.y, md.m, 'host') +
+        '<div class="legend">' +
+          '<span class="lg"><i class="dot open"></i>열린 날</span>' +
+          '<span class="lg"><span class="moon-lg">🌙</span>쉬는 날</span>' +
+          '<span class="lg"><i class="dot none"></i>안 정함</span>' +
+          '<span class="lg"><i class="dot conf"></i>확정</span>' +
+          '<span class="lg"><i class="dot pen"></i>신청</span>' +
+        '</div>' +
+      '</div>' +
+      hostPanelHTML(sel);
+  }
+
+  /* ══════════ 석훈: 약속 잡기 탭 ══════════ */
+  function renderSeokhoonBook(){
+    const md = monthOf('g1');
+    const st = monthStats(md);
+    return '<h1 class="page-title">약속 잡기</h1>' +
+      '<p class="page-desc">하나가 <b>열어둔 날</b>만 초록색이에요. 날짜를 눌러 시간대를 고르고 약속을 신청해 보세요.</p>' +
+      '<div class="guest-banner">' +
+        '<div class="ava" style="background:#FFE4EA">🙋</div>' +
+        '<div><b>하나가 연 날에 신청해요</b><p>닫힌 날은 왜 안 되는지 보이지 않아요. 열린 날만 골라 신청할 수 있어요.</p></div>' +
+      '</div>' +
+      '<div class="stat-row">' +
+        '<div class="stat s-open"><b>' + st.open + '</b><span>이번 달 열린 날</span></div>' +
+        '<div class="stat s-pend"><b>' + st.pending + '</b><span>승인 대기</span></div>' +
+        '<div class="stat s-conf"><b>' + st.confirmed + '</b><span>확정 약속</span></div>' +
+      '</div>' +
+      '<div class="card cal-card">' + calendarHTML(md.y, md.m, 'guest') +
+        '<div class="legend">' +
+          '<span class="lg"><i class="dot open"></i>열린 날</span>' +
+          '<span class="lg"><span class="moon-lg">🌙</span>쉬는 날</span>' +
+          '<span class="lg"><i class="dot conf"></i>약속 확정</span>' +
+          '<span class="lg"><i class="dot pen"></i>승인 대기</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tip-card"><span class="tip-emoji">☀️</span><div>이번 달 열린 날은 <b>' + st.open + '일</b>. 날짜를 누르면 시간대 블록이 뜨고, <b>열림</b> 블록을 골라 <b>약속 신청</b>을 보낼 수 있어요.</div></div>';
+  }
+
+  /* ══════════ 약속 카드 ══════════ */
+  function apptCard(a, role, opts){
+    opts = opts || {};
+    const s = slotOf(a.slotId);
+    const isDone = a.status === 'accepted' && a.done;
+    const isPend = a.status === 'pending';
+    const isAcc = a.status === 'accepted';
+    const pill = isPend
+      ? '<span class="pill pill-pend">승인 대기</span>'
+      : (isAcc ? (isDone ? '<span class="pill pill-done">✓ 완료</span>' : '<span class="pill pill-conf">약속 확정</span>') : '<span class="pill pill-rest">취소됨</span>');
+
+    let left = '';
+    if(isPend) left = '<span class="bk-ico" aria-hidden="true">💌</span>';
+    else if(isAcc) left = '<input type="checkbox" class="cbx" data-act="toggle-done" data-id="' + esc(a.id) + '"' + (isDone ? ' checked' : '') + ' aria-label="' + esc(apptTitle(a, role)) + ' 완료 체크">';
+    else left = '<span class="bk-ico" aria-hidden="true">🗑️</span>';
+
+    let actions = '';
+    if(isPend){
+      if(role === 'hana'){
+        actions = '<button type="button" class="btn-ghost btn-accent" data-act="accept" data-id="' + esc(a.id) + '">✓ 수락하기</button>' +
+                  '<button type="button" class="btn-ghost" data-act="pass" data-id="' + esc(a.id) + '">정중히 패스</button>';
+      } else {
+        actions = '<button type="button" class="btn-ghost btn-danger-soft" data-act="cancel" data-id="' + esc(a.id) + '">신청 취소</button>';
+      }
+    } else if(isAcc){
+      actions = '<button type="button" class="btn-ghost btn-danger-soft" data-act="cancel" data-id="' + esc(a.id) + '">약속 취소</button>';
+    }
+
+    return '<div class="bk-card' + (isDone ? ' is-done' : '') + '">' + left +
+      '<div class="bk-main">' +
+        '<div class="bk-time">' +
+          (opts.withDate !== false ? '<span class="bk-date">' + fmtMD(a.date) + '</span>' : '') +
+          '<span>' + s.emoji + ' ' + s.time + ' ' + s.name + '</span>' + pill +
+        '</div>' +
+        '<div class="bk-title">' + esc(apptTitle(a, role)) + '</div>' +
+        (a.place ? '<div class="bk-line">📍 ' + esc(a.place) + '</div>' : '') +
+        (a.memo ? '<div class="bk-memo">“' + esc(a.memo) + '”</div>' : '') +
+        (actions ? '<div class="bk-actions">' + actions + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function passedCard(a, role){
+    const s = slotOf(a.slotId);
+    return '<div class="bk-card is-muted">' +
+      '<span class="bk-ico" aria-hidden="true">🌙</span>' +
+      '<div class="bk-main">' +
+        '<div class="bk-time"><span class="bk-date">' + fmtMD(a.date) + '</span><span>' + s.emoji + ' ' + s.time + ' ' + s.name + '</span><span class="pill pill-rest">정중히 패스</span></div>' +
+        '<div class="bk-title">' + esc(apptTitle(a, role)) + '</div>' +
+        '<div class="bk-line">' + (role === 'hana'
+          ? '석훈이에게 「이번엔 어려워요」로 부드럽게 안내됐어요.'
+          : '하나가 이번엔 어렵다고 했어요. 다른 열린 날을 골라 다시 신청해 보세요.') + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ══════════ 하나: 받은 신청 탭 ══════════ */
+  function renderHanaInbox(){
+    const pend = pendingAppts();
+    const acc = acceptedAppts();
+    const passed = passedAppts();
+    let html = '<h1 class="page-title">받은 신청</h1>' +
+      '<p class="page-desc">석훈이가 보낸 약속 신청이에요. <b>수락</b>하면 양쪽 캘린더에 확정되고, <b>정중히 패스</b>하면 부드럽게 안내돼요.</p>';
+    if(pend.length){
+      html += '<div class="sec-title">⏳ 승인을 기다리는 신청<i class="cnt">' + pend.length + '</i></div>' +
+        pend.map(function(a){ return apptCard(a, 'hana'); }).join('');
+    } else {
+      html += '<div class="empty"><span class="big">💌</span>지금 기다리는 신청이 없어요.<br>석훈이가 <b>열린 날</b>에 약속을 신청하면 여기에 나타나요.</div>';
+    }
+    if(acc.length){
+      html += '<div class="sec-title">📌 확정된 약속<i class="cnt cnt-soft">' + acc.length + '</i></div>' +
+        acc.map(function(a){ return apptCard(a, 'hana'); }).join('');
+    }
+    if(passed.length){
+      html += '<div class="sec-title">🌙 정중히 패스한 신청</div>' +
+        passed.map(function(a){ return passedCard(a, 'hana'); }).join('');
+    }
+    return html;
+  }
+
+  /* ══════════ 석훈: 보낸 신청 탭 ══════════ */
+  function renderSeokhoonSent(){
+    const pend = pendingAppts();
+    const acc = acceptedAppts();
+    const passed = passedAppts();
+    let html = '<h1 class="page-title">보낸 신청</h1>' +
+      '<p class="page-desc">석훈이가 보낸 약속 신청이에요. 하나가 <b>수락</b>하면 확정되고, 양쪽 캘린더에 자동으로 들어가요.</p>';
+    if(!pend.length && !acc.length && !passed.length){
+      return html + '<div class="empty"><span class="big">🗓️</span>아직 보낸 신청이 없어요.<br><b>약속 잡기</b> 탭에서 하나가 연 날에 약속을 신청해 보세요.</div>';
+    }
+    if(pend.length){
+      html += '<div class="sec-title">⏳ 하나의 답을 기다리는 신청<i class="cnt">' + pend.length + '</i></div>' +
+        pend.map(function(a){ return apptCard(a, 'seokhoon'); }).join('');
+    }
+    if(acc.length){
+      html += '<div class="sec-title">📌 확정된 약속<i class="cnt cnt-soft">' + acc.length + '</i></div>' +
+        acc.map(function(a){ return apptCard(a, 'seokhoon'); }).join('');
+    }
+    if(passed.length){
+      html += '<div class="sec-title">💌 패스된 신청</div>' +
+        passed.map(function(a){ return passedCard(a, 'seokhoon'); }).join('');
+    }
+    return html;
+  }
+
+  /* ══════════ 확정 캘린더 탭 (둘 공통) ══════════ */
+  function renderCalTab(){
+    const role = ui.role;
+    const key = 'cal' + role;
+    const sel = getSel(key);
+    const md = monthOf(key);
+    const st = monthStats(md);
+    const selBks = state.appointments.filter(function(a){ return a.date === sel && (a.status === 'pending' || a.status === 'accepted'); }).sort(sortAppt);
+    const e = state.availability[sel];
+    const dayOpen = !!(e && e.open);
+    const dayRest = !!(e && !e.open);
+
+    let selHtml;
+    if(selBks.length){
+      selHtml = selBks.map(function(a){ return apptCard(a, role, { withDate: false }); }).join('');
+    } else if(dayRest){
+      selHtml = '<div class="empty"><span class="big">🌙</span>' +
+        (role === 'hana' ? '쉬는 날이에요.<br>아무 약속도 잡지 않고 푹 쉬어요.' : '하나가 쉬는 날로 닫아둔 날이에요.') + '</div>';
+    } else if(dayOpen){
+      selHtml = '<div class="empty"><span class="big">☀️</span>열린 날이지만 아직 잡힌 약속은 없어요.<br>' +
+        (role === 'hana' ? '석훈이가 신청하면 여기에 나타나요.' : '‘약속 잡기’ 탭에서 이 날에 신청해 보세요.') + '</div>';
+    } else {
+      selHtml = '<div class="empty"><span class="big">🍃</span>약속이 없는 날이에요.</div>';
+    }
+
+    return '<h1 class="page-title">' + (role === 'hana' ? '약속 캘린더' : '내 캘린더') + '</h1>' +
+      '<p class="page-desc">확정된 약속을 한눈에 보고, 끝난 약속은 체크해서 정리해 두세요.</p>' +
+      '<div class="stat-row">' +
+        '<div class="stat s-conf"><b>' + st.confirmed + '</b><span>확정 약속</span></div>' +
+        '<div class="stat s-pend"><b>' + st.pending + '</b><span>승인 대기</span></div>' +
+        '<div class="stat s-done"><b>' + st.done + '</b><span>완료</span></div>' +
+      '</div>' +
+      '<div class="card cal-card">' + calendarHTML(md.y, md.m, 'cal') +
+        '<div class="legend">' +
+          '<span class="lg"><i class="dot conf"></i>약속 확정</span>' +
+          '<span class="lg"><i class="dot pen"></i>승인 대기</span>' +
+          '<span class="lg"><i class="dot done"></i>완료</span>' +
+          '<span class="lg"><span class="moon-lg">🌙</span>쉬는 날</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="sec-title">📌 ' + fmtMD(sel) + ' 일정' + (sel === TODAY_STR ? '<span class="pill pill-today">오늘</span>' : '') + '</div>' +
+      selHtml;
+  }
+
+  /* ══════════ 공유 · 설정 탭 ══════════ */
+  function renderShare(){
+    const R = ROLES[ui.role];
+    const isFile = baseUrl().indexOf('file:') === 0;
+    const hanaLink = shareUrl('hana');
+    const seokLink = shareUrl('seokhoon');
+
+    let syncHtml;
+    if(REMOTE){
+      syncHtml = '<div class="card">' +
+        '<div class="card-title">🔄 동기화 상태</div>' +
+        '<div class="sync-row"><span class="pill pill-open">● Supabase 연결됨</span><span class="sync-when">' + (ui.lastSync ? '마지막 동기화 ' + hhmmss(ui.lastSync) : '불러오는 중…') + '</span></div>' +
+        '<p class="hint">' + Math.max(1, Math.round(POLL_MS / 1000)) + '초마다 새로 확인하고, 화면을 다시 열 때도 바로 맞춰요. 두 사람이 각자 폰에서 열면 자동으로 같은 내용이 돼요.</p>' +
+        '<button type="button" class="btn-soft" style="margin-top:10px" data-act="refresh-now">지금 새로고침</button>' +
+      '</div>';
+    } else {
+      syncHtml = '<div class="card">' +
+        '<div class="card-title">🔄 동기화 상태</div>' +
+        '<div class="sync-row"><span class="pill pill-rest">● 로컬 체험 모드</span><span class="sync-when">이 기기에만 저장</span></div>' +
+        '<p class="hint">지금은 샘플 데이터로 이 브라우저(이 기기)에만 저장돼요. <b>index.html</b> 맨 위의 <b>SUPABASE_URL</b>·<b>SUPABASE_ANON_KEY</b>를 채우면 둘의 폰이 자동으로 실시간 동기화돼요. (DB 준비는 <b>schema.sql</b>)</p>' +
+      '</div>';
+    }
+
+    return '<h1 class="page-title">공유 · 설정</h1>' +
+      '<p class="page-desc">각자 자기 폰에서 자기 링크를 열어 주세요. 카톡으로 링크를 보내면 바로 들어와요.</p>' +
+      '<div class="card connect-card">' +
+        '<div class="ava big" style="background:' + R.bg + '">' + R.emoji + '</div>' +
+        '<div class="cc-main">' +
+          '<b>지금은 ' + R.name + ' 화면 <span class="pill pill-conf">내 역할</span></b>' +
+          '<p>' + R.line + '</p>' +
+          '<button type="button" class="btn-soft" data-act="open-role">역할 바꾸기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-title">🔗 하나에게 보낼 링크</div>' +
+        '<div class="linkbox"><span>' + esc(hanaLink) + '</span><button type="button" class="btn-copy" data-act="copy" data-text="' + esc(hanaLink) + '">복사</button></div>' +
+        '<p class="hint">하나가 이 링크를 열면 자기 달력에서 <b>가능한 날·시간대</b>를 체크하고, 신청을 수락할 수 있어요.</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-title">🔗 석훈에게 보낼 링크</div>' +
+        '<div class="linkbox"><span>' + esc(seokLink) + '</span><button type="button" class="btn-copy" data-act="copy" data-text="' + esc(seokLink) + '">복사</button></div>' +
+        '<p class="hint">석훈이가 이 링크를 열면 하나가 연 날을 보고 <b>약속을 신청</b>할 수 있어요.</p>' +
+      '</div>' +
+      (isFile ? '<div class="tip-card" style="margin-bottom:12px"><span class="tip-emoji">📎</span><div>지금은 컴퓨터 파일(<b>file://</b>)로 열고 있어요. 이 주소는 다른 폰에서 열리지 않아요. 인터넷 주소(GitHub Pages 등)에 올린 뒤 링크를 보내면 카톡에서 바로 열려요.</div></div>' : '') +
+      syncHtml +
+      '<div class="danger-zone">' +
+        (REMOTE
+          ? '<button type="button" class="btn-reset" data-act="clear-cache">🧹 이 기기 캐시만 비우고 새로고침</button><p class="hint">Supabase에 저장된 진짜 내용은 지워지지 않아요.</p>'
+          : '<button type="button" class="btn-reset" data-act="reset">🔄 샘플 데이터로 되돌리기</button><p class="hint">이 브라우저(localStorage)에만 저장돼요. 되돌리면 샘플 상태가 돼요.</p>') +
+      '</div>';
+  }
+
+  /* ══════════ 첫 화면 (역할 선택) ══════════ */
+  function renderGate(){
+    return '<div class="gate">' +
+      '<div class="gate-logo" aria-hidden="true">' +
+        '<svg width="44" height="44" viewBox="0 0 32 32" fill="none">' +
+          '<path d="M16 24.2c-.4 0-.8-.15-1.1-.4-1.9-1.5-6.4-4.2-6.4-8.4 0-2.3 1.75-4.1 4-4.1 1.4 0 2.7.72 3.5 1.86.8-1.14 2.1-1.86 3.5-1.86 2.25 0 4 1.8 4 4.1 0 4.2-4.5 6.9-6.4 8.4-.3.25-.7.4-1.1.4Z" fill="#fff"/>' +
+        '</svg>' +
+      '</div>' +
+      '<h1 class="gate-title">하나랑약속잡기</h1>' +
+      '<p class="gate-sub">하나가 열어둔 날에, 석훈이가 약속을 신청해요.<br>각자 자기 폰에서 자기 화면을 열어 주세요.</p>' +
+      '<button type="button" class="role-card" data-pick-role="hana">' +
+        '<span class="ava big" style="background:#FFE4EA">🙋</span>' +
+        '<span class="role-main"><b>나는 하나예요</b><span>가능한 날·시간대를 체크하고<br>석훈이의 신청을 수락해요</span></span>' +
+        '<i>›</i>' +
+      '</button>' +
+      '<button type="button" class="role-card" data-pick-role="seokhoon">' +
+        '<span class="ava big" style="background:#DDF1EA">🙇</span>' +
+        '<span class="role-main"><b>나는 석훈이에요</b><span>하나가 열어둔 날을 보고<br>약속을 신청해요</span></span>' +
+        '<i>›</i>' +
+      '</button>' +
+      '<p class="gate-foot">한 번 고르면 다음부턴 바로 기억해요.<br>위쪽 <b>역할 칩</b>을 누르면 언제든 바꿀 수 있어요.</p>' +
+    '</div>';
+  }
+
+  /* ══════════ 석훈: 약속 신청 시트 ══════════ */
+  function openSheet(dateStr){
+    ui.sheet = { date: dateStr, slotId: null, place: '', memo: '', busy: false };
+    renderSheet();
+    sheetWrap.classList.add('open');
+  }
+  function closeSheet(){
+    sheetWrap.classList.remove('open');
+    ui.sheet = null;
+  }
+  function readSheetInputs(){
+    if(!ui.sheet) return;
+    const p = document.getElementById('inPlace');
+    const m = document.getElementById('inMemo');
+    if(p) ui.sheet.place = p.value;
+    if(m) ui.sheet.memo = m.value;
+  }
+
+  function renderSheet(){
+    const sh = ui.sheet;
+    if(!sh) return;
+    const e = state.availability[sh.date];
+    const dayOpen = !!(e && e.open);
+    const bks = state.appointments.filter(function(a){ return a.date === sh.date && a.status !== 'cancelled'; });
+    const bySlot = {};
+    bks.forEach(function(a){ if(a.status === 'pending' || a.status === 'accepted') bySlot[a.slotId] = a; });
+
+    let body = '';
+    if(!dayOpen){
+      body = '<div class="rest-note">🌙 이 날은 하나가 <b>쉬는 날</b>로 닫아뒀어요.<br>다른 열린 날을 골라 약속을 신청해 보세요.</div>';
+    } else {
+      let hasAvail = false;
+      const blocks = SLOTS.map(function(s){
+        const bk = bySlot[s.id];
+        let st, badge, dis;
+        if(bk && bk.status === 'accepted'){ st = 'confirmed'; badge = '약속 확정'; dis = true; }
+        else if(bk && bk.status === 'pending'){ st = 'pending'; badge = '승인 대기'; dis = true; }
+        else if(e.slots && e.slots[s.id]){ st = 'open'; badge = '열림'; dis = false; }
+        else { st = 'personal'; badge = '닫힘'; dis = true; }
+        const selectable = st === 'open';
+        if(selectable) hasAvail = true;
+        const on = selectable && sh.slotId === s.id;
+        const badgeCls = on ? 'picked' : st;
+        const badgeTxt = on ? '✓ 선택됨' : badge;
+        return '<button type="button" class="slot-card st-' + st + (on ? ' on' : '') + '" data-slot="' + s.id + '"' +
+          (dis ? ' disabled' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '" ' +
+          'aria-label="' + s.time + ' ' + s.name + ' · ' + badgeTxt + '">' +
+          '<span class="sc-top"><span class="sc-emoji">' + s.emoji + '</span><span class="bdg bdg-' + badgeCls + '">' + badgeTxt + '</span></span>' +
+          '<span class="sc-bottom"><span class="sc-time"><b>' + s.time + '</b><span>' + s.name + '</span></span></span>' +
+        '</button>';
+      }).join('');
+
+      const chosen = sh.slotId ? slotOf(sh.slotId) : null;
+      const foot = chosen
+        ? ('선택한 시간: ' + chosen.time + ' ' + chosen.name + ' · 하나가 수락하면 확정돼요')
+        : (hasAvail ? '시간대를 먼저 골라 주세요 · 하나가 수락하면 확정돼요' : '지금은 신청할 수 있는 시간대가 없어요');
+
+      body = '<div class="slot-grid">' + blocks + '</div>' +
+        '<div class="legend" style="margin-top:0;padding-top:8px">' +
+          '<span class="lg"><i class="bdg bdg-open" style="padding:2px 6px">열림</i>신청 가능</span>' +
+          '<span class="lg"><i class="bdg bdg-personal" style="padding:2px 6px">닫힘</i>선택 불가</span>' +
+          '<span class="lg"><i class="bdg bdg-pending" style="padding:2px 6px">승인 대기</i></span>' +
+          '<span class="lg"><i class="bdg bdg-confirmed" style="padding:2px 6px">약속 확정</i></span>' +
+        '</div>' +
+        '<div class="field"><label for="inPlace">장소 <small>(선택)</small></label>' +
+          '<input id="inPlace" type="text" maxlength="40" autocomplete="off" value="' + esc(sh.place) + '" placeholder="예: 성수 카페 어니언"></div>' +
+        '<div class="field"><label for="inMemo">메모 <small>(선택)</small></label>' +
+          '<textarea id="inMemo" maxlength="120" placeholder="예: 오후 3시쯤 도착할 수 있어!">' + esc(sh.memo) + '</textarea></div>' +
+        '<button type="button" class="btn-primary" data-sheet-act="submit"' + (sh.slotId && !sh.busy ? '' : ' disabled') + '>' + (sh.busy ? '보내는 중…' : '약속 신청하기') + '</button>' +
+        '<p class="sheet-foot">' + foot + '</p>';
+    }
+
+    sheetEl.innerHTML = '<div class="grabber"></div>' +
+      '<div class="sheet-head">' +
+        '<div>' +
+          '<div class="sheet-date">' + fmtMD(sh.date) + '</div>' +
+          '<div class="sheet-sub">' + (dayOpen ? '하나가 열어둔 시간대를 골라 주세요' : '이 날은 하나가 쉬는 날로 닫아뒀어요') + '</div>' +
+        '</div>' +
+        '<button type="button" class="sheet-close" data-sheet-act="close" aria-label="닫기">✕</button>' +
+      '</div>' + body;
+  }
+
+  /* ══════════ 액션: 하나의 가능한 날 ══════════ */
+  function setAvailability(date, entry, okMsg){
+    const nextEntry = { open: !!entry.open, slots: normSlots(entry.slots) };
+    const hadPrev = Object.prototype.hasOwnProperty.call(state.availability, date);
+    const prev = hadPrev ? { open: state.availability[date].open, slots: normSlots(state.availability[date].slots) } : null;
+    state.availability[date] = nextEntry;
+    lastWriteAt = Date.now();
+    render(true);
+    if(!REMOTE){
+      persist();
+      if(okMsg) toast(okMsg);
+      return Promise.resolve(true);
+    }
+    return remoteUpsertAvail(date, nextEntry).then(function(){
+      lastWriteAt = Date.now();
+      persist();
+      if(okMsg) toast(okMsg);
+      return true;
+    }).catch(function(err){
+      console.error(err);
+      if(prev) state.availability[date] = prev; else delete state.availability[date];
+      render(true);
+      toast('저장에 실패했어요. 연결을 확인하고 다시 눌러 주세요.');
+      return false;
+    });
+  }
+
+  function toggleDay(date){
+    if(date < TODAY_STR) return;
+    const e = state.availability[date];
+    const isOpen = !!(e && e.open);
+    if(isOpen){
+      const confCount = state.appointments.filter(function(a){ return a.date === date && a.status === 'accepted' && !a.done; }).length;
+      const slots = normSlots(e.slots);
+      const doClose = function(){
+        setAvailability(date, { open: false, slots: slots }, fmtMD(date) + '을 쉬는 날로 닫았어요 🌙');
+      };
+      if(confCount > 0){
+        showModal({
+          title: '이 날을 쉬는 날로 닫을까요?',
+          body: fmtMD(date) + '에 확정된 약속이 ' + confCount + '건 있어요.\n약속은 그대로 남고, 새 신청만 받지 않아요.',
+          okText: '쉬는 날로 닫기', cancelText: '돌아가기', danger: false, onOk: doClose
+        });
+      } else {
+        doClose();
+      }
+    } else {
+      const prevSlots = e ? normSlots(e.slots) : null;
+      const any = !!(prevSlots && SLOT_IDS.some(function(id){ return prevSlots[id]; }));
+      const slots = any ? prevSlots : defaultOpenSlots();
+      setAvailability(date, { open: true, slots: slots }, fmtMD(date) + '을 열었어요 ☀️');
+    }
+  }
+
+  function toggleSlot(date, slotId){
+    if(date < TODAY_STR) return;
+    const e = state.availability[date];
+    if(!e || !e.open) return;
+    const slots = normSlots(e.slots);
+    slots[slotId] = !slots[slotId];
+    const s = slotOf(slotId);
+    const any = SLOT_IDS.some(function(id){ return slots[id]; });
+    if(!any){
+      setAvailability(date, { open: false, slots: slots }, '모든 시간대를 닫아서 ' + fmtMD(date) + '이 쉬는 날이 됐어요 🌙');
+      return;
+    }
+    setAvailability(date, { open: true, slots: slots }, slots[slotId]
+      ? (s.time + ' ' + s.name + ' 시간대를 열었어요 ☀️')
+      : (s.time + ' ' + s.name + ' 시간대를 닫았어요'));
+  }
+
+  /* ══════════ 액션: 약속 상태 변경 ══════════ */
+  function patchAppt(id, patch, okMsg, failMsg){
+    const a = findAppt(id);
+    if(!a) return Promise.resolve(false);
+    const prev = { status: a.status, done: a.done, respondedAt: a.respondedAt };
+    if(patch.status !== undefined) a.status = patch.status;
+    if(patch.done !== undefined) a.done = patch.done;
+    if(patch.responded_at !== undefined) a.respondedAt = patch.responded_at;
+    lastWriteAt = Date.now();
+    render(true);
+    if(ui.sheet) renderSheet();
+    if(!REMOTE){
+      persist();
+      if(okMsg) toast(okMsg);
+      return Promise.resolve(true);
+    }
+    return remotePatchAppt(id, patch).then(function(){
+      lastWriteAt = Date.now();
+      persist();
+      if(okMsg) toast(okMsg);
+      return true;
+    }).catch(function(err){
+      console.error(err);
+      a.status = prev.status; a.done = prev.done; a.respondedAt = prev.respondedAt;
+      render(true);
+      toast(failMsg || '저장하지 못했어요. 다시 시도해 주세요.');
+      return false;
+    });
+  }
+
+  function acceptAppt(id){
+    const a = findAppt(id);
+    if(!a || a.status !== 'pending') return;
+    patchAppt(id, { status: 'accepted', responded_at: new Date().toISOString() }, '약속을 수락했어요! 양쪽 캘린더에 확정됐어요 🎉');
+  }
+  function passAppt(id){
+    const a = findAppt(id);
+    if(!a || a.status !== 'pending') return;
+    patchAppt(id, { status: 'passed', responded_at: new Date().toISOString() }, '정중히 패스했어요. 석훈이에게 부드럽게 안내돼요 🌙');
+  }
+  function cancelAppt(id){
+    const a = findAppt(id);
+    if(!a) return;
+    const wasPending = a.status === 'pending';
+    patchAppt(id, { status: 'cancelled', responded_at: new Date().toISOString() }, wasPending ? '신청을 취소했어요' : '약속을 취소했어요');
+  }
+  function toggleDone(id, checked){
+    const a = findAppt(id);
+    if(!a) return;
+    if(a.status !== 'accepted'){ render(true); return; }
+    patchAppt(id, { done: checked }, checked ? '약속을 완료로 체크했어요 ✅' : '완료 체크를 풀었어요');
+  }
+
+  function askPass(id){
+    const a = findAppt(id);
+    if(!a) return;
+    const s = slotOf(a.slotId);
+    showModal({
+      title: '이 신청을 정중히 패스할까요?',
+      body: fmtMD(a.date) + ' ' + s.time + ' ' + s.name + ' · ' + apptTitle(a, 'hana') + '\n석훈이에게는 「이번엔 어려워요」로 부드럽게 안내돼요.',
+      okText: '정중히 패스', cancelText: '돌아가기', danger: true,
+      onOk: function(){ passAppt(id); }
+    });
+  }
+  function askCancel(id){
+    const a = findAppt(id);
+    if(!a) return;
+    const s = slotOf(a.slotId);
+    const wasPending = a.status === 'pending';
+    showModal({
+      title: wasPending ? '이 신청을 취소할까요?' : '이 약속을 취소할까요?',
+      body: fmtMD(a.date) + ' ' + s.time + ' ' + s.name + ' · ' + apptTitle(a, ui.role) + '\n취소하면 달력과 목록에서 사라져요.',
+      okText: wasPending ? '신청 취소' : '약속 취소', cancelText: '돌아가기', danger: true,
+      onOk: function(){ cancelAppt(id); }
+    });
+  }
+
+  /* ══════════ 액션: 석훈의 약속 신청 ══════════ */
+  async function submitBooking(){
+    const sh = ui.sheet;
+    if(!sh) return;
+    readSheetInputs();
+    if(!sh.slotId || sh.busy) return;
+    const e = state.availability[sh.date];
+    if(!e || !e.open || !e.slots || !e.slots[sh.slotId]){
+      toast('지금은 신청할 수 없는 시간대예요. 다른 시간을 골라 주세요.');
+      renderSheet();
+      return;
+    }
+    const dup = state.appointments.some(function(a){
+      return a.date === sh.date && a.slotId === sh.slotId && (a.status === 'pending' || a.status === 'accepted');
+    });
+    if(dup){
+      toast('방금 마감된 시간이에요. 다른 시간을 골라 주세요.');
+      renderSheet();
+      return;
+    }
+    sh.busy = true;
+    renderSheet();
+    const draft = {
+      date: sh.date,
+      slotId: sh.slotId,
+      place: String(sh.place || '').trim().slice(0, 60),
+      memo: String(sh.memo || '').trim().slice(0, 160),
+      status: 'pending',
+      done: false
+    };
+    try {
+      let created;
+      if(REMOTE){
+        created = await remoteInsertAppt(draft);
+      } else {
+        created = {
+          id: newId(), date: draft.date, slotId: draft.slotId, place: draft.place, memo: draft.memo,
+          status: 'pending', done: false, createdAt: new Date().toISOString(), respondedAt: null
+        };
+      }
+      lastWriteAt = Date.now();
+      state.appointments.push(created);
+      persist();
+      ui.sheet = null;
+      sheetWrap.classList.remove('open');
+      render(false);
+      screenEl.scrollTop = 0;
+      toast('약속 신청을 보냈어요! 하나가 수락하면 확정돼요 💌');
+    } catch(err){
+      console.error(err);
+      sh.busy = false;
+      const msg = String((err && err.message) || '');
+      toast(/409|duplicate|unique/i.test(msg)
+        ? '방금 마감된 시간이에요. 다른 시간을 골라 주세요.'
+        : '신청을 보내지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
+      renderSheet();
+    }
+  }
+
+  /* ══════════ 동기화 (실시간 폴링) ══════════ */
+  function detectRemoteChanges(prev, next){
+    if(ui.role === 'hana'){
+      const before = {};
+      prev.appointments.forEach(function(a){ before[a.id] = a.status; });
+      const fresh = next.appointments.some(function(a){ return a.status === 'pending' && !before[a.id]; });
+      if(fresh) toast('💌 석훈이의 새 약속 신청이 도착했어요!');
+    } else if(ui.role === 'seokhoon'){
+      const before = {};
+      prev.appointments.forEach(function(a){ before[a.id] = a.status; });
+      let msg = '';
+      next.appointments.forEach(function(a){
+        if(before[a.id] === 'pending' && a.status === 'accepted') msg = '🎉 하나가 약속을 수락했어요! 캘린더를 확인해 보세요.';
+        if(before[a.id] === 'pending' && a.status === 'passed' && !msg) msg = '🌙 하나가 이번 신청을 정중히 패스했어요. 다른 열린 날을 골라 보세요.';
+      });
+      if(msg) toast(msg);
+    }
+  }
+
+  async function refreshData(manual){
+    if(!REMOTE){
+      if(manual){
+        render(true);
+        toast('지금은 이 기기에만 저장하는 로컬 모드예요');
+      }
+      return;
+    }
+    if(syncing) return;
+    syncing = true;
+    if(manual) setRefreshing(true);
+    const startedAt = Date.now();
+    try {
+      const fresh = await remoteFetchAll();
+      syncing = false;
+      ui.syncError = false;
+      ui.lastSync = new Date();
+      if(startedAt >= lastWriteAt){
+        const sig = JSON.stringify(fresh);
+        if(sig !== lastSig){
+          const prev = state;
+          lastSig = sig;
+          state = fresh;
+          persist();
+          if(remoteInitDone) detectRemoteChanges(prev, fresh);
+          render(true);
+          if(ui.sheet) renderSheet();
+        }
+      }
+      remoteInitDone = true;
+      setSyncText();
+      if(manual) toast('최신 상태로 맞췄어요');
+    } catch(err){
+      syncing = false;
+      ui.syncError = true;
+      console.error(err);
+      setSyncText();
+      if(manual) toast('동기화에 실패했어요. 인터넷 연결이나 Supabase 설정을 확인해 주세요.');
+      else if(!remoteInitDone && !ui.errNotified){
+        ui.errNotified = true;
+        toast('데이터를 불러오지 못했어요. Supabase에 schema.sql을 실행했는지 확인해 주세요.');
+      }
+    }
+    if(manual) setRefreshing(false);
+  }
+
+  function setRefreshing(on){
+    const icon = document.getElementById('refreshIcon');
+    if(!icon) return;
+    if(on) icon.classList.add('spin'); else icon.classList.remove('spin');
+  }
+
+  function startPolling(){
+    if(!REMOTE) return;
+    window.setInterval(function(){
+      if(document.visibilityState === 'visible') refreshData(false);
+    }, POLL_MS);
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') refreshData(false);
+    });
+    window.addEventListener('focus', function(){ refreshData(false); });
+    window.addEventListener('online', function(){ refreshData(false); });
+  }
+
+  function setSyncText(){
+    const el = document.getElementById('syncText');
+    if(!el) return;
+    if(!REMOTE){
+      el.innerHTML = '<i class="sync-dot local"></i>로컬 체험 모드 · 이 기기에만 저장';
+      return;
+    }
+    if(ui.syncError){
+      el.innerHTML = '<i class="sync-dot err"></i>연결이 끊겼어요 · 다시 시도 중';
+    } else if(!ui.lastSync){
+      el.innerHTML = '<i class="sync-dot wait"></i>불러오는 중…';
+    } else {
+      el.innerHTML = '<i class="sync-dot ok"></i>실시간 동기화 · ' + hhmmss(ui.lastSync);
+    }
+  }
+
+  /* ══════════ DOM & 렌더 ══════════ */
+  const $ = function(sel){ return document.querySelector(sel); };
+  const screenEl = $('#screen');
+  const sheetWrap = $('#sheetWrap');
+  const sheetEl = $('#sheet');
+  const toastEl = $('#toast');
+  const modalWrap = $('#modalWrap');
+  const modalTitle = $('#modalTitle');
+  const modalBody = $('#modalBody');
+  const modalOk = $('#modalOk');
+  const modalCancel = $('#modalCancel');
+  const roleWrap = $('#roleWrap');
+  const roleBtn = $('#roleBtn');
+  const tabbar = $('#tabbar');
+
+  function renderChrome(){
+    if(ui.role){
+      const R = ROLES[ui.role];
+      roleBtn.hidden = false;
+      roleBtn.style.background = R.bg;
+      roleBtn.style.color = ui.role === 'hana' ? 'var(--accent-ink)' : 'var(--green-ink)';
+      document.getElementById('roleChipAva').textContent = R.emoji;
+      document.getElementById('roleChipName').textContent = R.name;
+      roleBtn.setAttribute('aria-label', '역할 바꾸기 (지금 ' + R.name + ' 화면)');
+      tabbar.style.display = '';
+      const pend = pendingAppts().length;
+      tabbar.innerHTML = TABS[ui.role].map(function(t){
+        const on = t.n === ui.tab;
+        const badge = (t.n === 2 && pend > 0) ? '<i class="tab-badge">' + pend + '</i>' : '';
+        return '<button type="button" class="tab' + (on ? ' on' : '') + '" data-tab="' + t.n + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
+          '<span class="ti">' + t.icon + '</span>' + t.label + badge + '</button>';
+      }).join('');
+    } else {
+      roleBtn.hidden = true;
+      tabbar.style.display = 'none';
+      tabbar.innerHTML = '';
+    }
+    setSyncText();
+  }
+
+  function render(keepScroll){
+    renderChrome();
+    const top = keepScroll ? screenEl.scrollTop : 0;
+    let html = '';
+    if(!ui.role){
+      html = renderGate();
+    } else if(ui.tab === 1){
+      html = ui.role === 'hana' ? renderHanaDays() : renderSeokhoonBook();
+    } else if(ui.tab === 2){
+      html = ui.role === 'hana' ? renderHanaInbox() : renderSeokhoonSent();
+    } else if(ui.tab === 3){
+      html = renderCalTab();
+    } else {
+      html = renderShare();
+    }
+    screenEl.innerHTML = html;
+    screenEl.scrollTop = top;
+  }
+
+  /* ── 토스트 ── */
+  let toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ── 모달 ── */
+  function showModal(opt){
+    modalTitle.textContent = opt.title || '';
+    modalBody.textContent = opt.body || '';
+    modalOk.textContent = opt.okText || '확인';
+    modalOk.className = opt.danger ? 'm-danger' : 'm-ok';
+    modalCancel.textContent = opt.cancelText || '돌아가기';
+    ui.modalCb = opt.onOk || null;
+    modalWrap.classList.add('open');
+  }
+  function hideModal(){
+    modalWrap.classList.remove('open');
+    ui.modalCb = null;
+  }
+  modalOk.addEventListener('click', function(){
+    const cb = ui.modalCb;
+    hideModal();
+    if(cb) cb();
+  });
+  modalCancel.addEventListener('click', hideModal);
+  modalWrap.addEventListener('click', function(ev){ if(ev.target === modalWrap) hideModal(); });
+
+  /* ── 역할 모달 ── */
+  function openRoleModal(){
+    Array.prototype.forEach.call(roleWrap.querySelectorAll('.role-opt'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-role') === ui.role);
+    });
+    roleWrap.classList.add('open');
+  }
+  roleWrap.addEventListener('click', function(ev){
+    const opt = ev.target.closest ? ev.target.closest('[data-role]') : null;
+    if(opt){ chooseRole(opt.getAttribute('data-role')); return; }
+    if((ev.target.closest && ev.target.closest('[data-role-close]')) || ev.target === roleWrap) roleWrap.classList.remove('open');
+  });
+
+  /* ── 클립보드 ── */
+  function copyText(text){
+    function fallback(){
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      } catch(e){}
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ── 달력 월 이동 ── */
+  function shiftMonth(delta){
+    const tabKey = monthKeyForTab();
+    if(!tabKey) return;
+    const md = monthOf(tabKey);
+    const nd = new Date(md.y, md.m + delta, 1);
+    md.y = nd.getFullYear();
+    md.m = nd.getMonth();
+    const sk = selKeyForTab();
+    if(sk){
+      const s = ui.sel[sk];
+      const sd = s ? parseYmd(s) : null;
+      if(!sd || sd.getFullYear() !== md.y || sd.getMonth() !== md.m){
+        if(TODAY.getFullYear() === md.y && TODAY.getMonth() === md.m) ui.sel[sk] = TODAY_STR;
+        else ui.sel[sk] = ymd(new Date(md.y, md.m, 1));
+      }
+    }
+    render(true);
+  }
+
+  /* ── 화면 위임 이벤트 ── */
+  screenEl.addEventListener('click', function(ev){
+    const pick = ev.target.closest ? ev.target.closest('[data-pick-role]') : null;
+    if(pick){ chooseRole(pick.getAttribute('data-pick-role')); return; }
+    const el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!el || el.disabled) return;
+    const act = el.getAttribute('data-act');
+    switch(act){
+      case 'prev-month': shiftMonth(-1); break;
+      case 'next-month': shiftMonth(1); break;
+      case 'goto-tab':
+        ui.tab = +el.getAttribute('data-tab') || 1;
+        render(false);
+        screenEl.scrollTop = 0;
+        break;
+      case 'open-sheet': openSheet(el.getAttribute('data-date')); break;
+      case 'pick-host-date':
+        ui.sel.h1 = el.getAttribute('data-date');
+        render(true);
+        if(typeof requestAnimationFrame === 'function'){
+          requestAnimationFrame(function(){
+            const p = document.getElementById('hostPanel');
+            if(p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+        break;
+      case 'pick-cal-date':
+        ui.sel['cal' + ui.role] = el.getAttribute('data-date');
+        render(true);
+        break;
+      case 'toggle-day': toggleDay(getSel('h1')); break;
+      case 'toggle-slot': toggleSlot(getSel('h1'), el.getAttribute('data-slot')); break;
+      case 'accept': acceptAppt(el.getAttribute('data-id')); break;
+      case 'pass': askPass(el.getAttribute('data-id')); break;
+      case 'cancel': askCancel(el.getAttribute('data-id')); break;
+      case 'copy': copyText(el.getAttribute('data-text')); toast('링크를 복사했어요 📋'); break;
+      case 'open-role': openRoleModal(); break;
+      case 'refresh-now': refreshData(true); break;
+      case 'reset': askReset(); break;
+      case 'clear-cache': askClearCache(); break;
+    }
+  });
+  screenEl.addEventListener('change', function(ev){
+    if(ev.target && ev.target.matches && ev.target.matches('input[data-act="toggle-done"]')){
+      toggleDone(ev.target.getAttribute('data-id'), ev.target.checked);
+    }
+  });
+
+  /* ── 시트 이벤트 ── */
+  sheetEl.addEventListener('click', function(ev){
+    const sb = ev.target.closest ? ev.target.closest('[data-slot]') : null;
+    if(sb){
+      if(sb.disabled) return;
+      readSheetInputs();
+      ui.sheet.slotId = sb.getAttribute('data-slot');
+      renderSheet();
+      return;
+    }
+    const act = ev.target.closest ? ev.target.closest('[data-sheet-act]') : null;
+    if(!act) return;
+    const a = act.getAttribute('data-sheet-act');
+    if(a === 'close') closeSheet();
+    else if(a === 'submit') submitBooking();
+  });
+  sheetEl.addEventListener('input', function(ev){
+    if(!ui.sheet) return;
+    if(ev.target.id === 'inPlace') ui.sheet.place = ev.target.value;
+    else if(ev.target.id === 'inMemo') ui.sheet.memo = ev.target.value;
+  });
+  document.getElementById('sheetBackdrop').addEventListener('click', closeSheet);
+
+  /* ── 탭 바 · 헤더 ── */
+  tabbar.addEventListener('click', function(ev){
+    const t = ev.target.closest ? ev.target.closest('.tab') : null;
+    if(!t) return;
+    const n = +t.getAttribute('data-tab');
+    if(n === ui.tab){ screenEl.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    ui.tab = n;
+    render(false);
+    screenEl.scrollTop = 0;
+  });
+  roleBtn.addEventListener('click', openRoleModal);
+  document.getElementById('refreshBtn').addEventListener('click', function(){ refreshData(true); });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){
+      if(sheetWrap.classList.contains('open')) closeSheet();
+      else if(modalWrap.classList.contains('open')) hideModal();
+      else if(roleWrap.classList.contains('open')) roleWrap.classList.remove('open');
+    }
+  });
+
+  /* ── 초기화 / 캐시 ── */
+  function askReset(){
+    showModal({
+      title: '샘플 데이터로 되돌릴까요?',
+      body: '열어둔 날, 약속, 설정이 모두 지워지고\n처음 샘플 상태로 돌아가요.',
+      okText: '되돌리기', cancelText: '돌아가기', danger: true,
+      onOk: function(){
+        lsDel(LS_DATA);
+        state = demoSeed();
+        persist();
+        ui.months = {}; ui.sel = {}; closeSheet();
+        render(false);
+        toast('샘플 상태로 되돌렸어요 🔄');
+      }
+    });
+  }
+  function askClearCache(){
+    showModal({
+      title: '이 기기 캐시만 비울까요?',
+      body: '폰에 임시로 저장해 둔 내용만 지우고\nSupabase에서 다시 불러와요. 저장된 진짜 내용은 그대로예요.',
+      okText: '비우고 새로고침', cancelText: '돌아가기', danger: false,
+      onOk: function(){
+        lsDel(LS_DATA);
+        refreshData(true);
+      }
+    });
+  }
+
+  /* ── 시작 ── */
+  function init(){
+    initState();
+    ui.role = loadRole();
+    ui.tab = 1;
+    render(false);
+    if(REMOTE){
+      refreshData(false);
+      startPolling();
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
